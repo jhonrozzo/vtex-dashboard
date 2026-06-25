@@ -1,0 +1,2431 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plataformas Digitales · Análisis de Facturación 2025–2026</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  --bg:       #09090b;
+  --surface:  #111113;
+  --surface2: #18181b;
+  --border:   #27272a;
+  --border2:  #3f3f46;
+  --text:     #fafafa;
+  --text2:    #a1a1aa;
+  --text3:    #71717a;
+  --accent:   #22d3ee;
+  --accent2:  #0e9ab5;
+  --green:    #4ade80;
+  --yellow:   #facc15;
+  --red:      #f87171;
+  --purple:   #a78bfa;
+  --co:       #22d3ee;
+  --pe:       #a78bfa;
+  --cl:       #60a5fa;
+  --gt:       #fb923c;
+  --pa:       #f472b6;
+  --radius:   8px;
+  --radius-sm:4px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+.mono { font-family: 'JetBrains Mono', monospace; }
+
+/* ── Layout shell ── */
+.shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ── Sidebar nav ── */
+.sidebar {
+  width: 220px;
+  flex-shrink: 0;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  padding: 24px 0;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.sidebar-logo {
+  padding: 0 20px 20px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 12px;
+}
+
+.sidebar-logo .brand {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.sidebar-logo .title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  margin-top: 4px;
+  line-height: 1.3;
+}
+
+.sidebar-logo .period {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--text3);
+  margin-top: 3px;
+}
+
+.nav-section {
+  padding: 0 12px;
+  margin-bottom: 4px;
+}
+
+.nav-label {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text3);
+  padding: 8px 8px 4px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 12px;
+  color: var(--text2);
+  transition: all 0.15s;
+  border: none;
+  background: none;
+  width: 100%;
+  text-align: left;
+}
+
+.nav-item:hover { background: var(--surface2); color: var(--text); }
+.nav-item.active { background: rgba(34,211,238,0.1); color: var(--accent); font-weight: 500; }
+
+.nav-item .icon { width: 14px; text-align: center; flex-shrink: 0; }
+
+.nav-badge {
+  margin-left: auto;
+  background: rgba(248,113,113,0.15);
+  color: var(--red);
+  border-radius: 10px;
+  padding: 1px 6px;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.nav-badge.warn { background: rgba(250,204,21,0.12); color: var(--yellow); }
+.nav-badge.ok   { background: rgba(74,222,128,0.12); color: var(--green); }
+
+/* ── Main content ── */
+.main {
+  flex: 1;
+  overflow-x: hidden;
+}
+
+.topbar {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 14px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.topbar-title {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.topbar-meta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.badge-pill.info { background: rgba(34,211,238,0.1); color: var(--accent); border: 1px solid rgba(34,211,238,0.2); }
+.badge-pill.warn { background: rgba(250,204,21,0.1); color: var(--yellow); border: 1px solid rgba(250,204,21,0.2); }
+.badge-pill.danger { background: rgba(248,113,113,0.1); color: var(--red); border: 1px solid rgba(248,113,113,0.2); }
+.badge-pill.ok { background: rgba(74,222,128,0.1); color: var(--green); border: 1px solid rgba(74,222,128,0.2); }
+
+/* ── Page sections ── */
+.page { display: none; padding: 28px; }
+.page.active { display: block; }
+
+/* ── Section headings ── */
+.section-heading {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text3);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.section-heading::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* ── KPI cards ── */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.kpi-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  position: relative;
+  overflow: hidden;
+}
+
+.kpi-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+}
+
+.kpi-card.c-accent::before { background: var(--accent); }
+.kpi-card.c-yellow::before { background: var(--yellow); }
+.kpi-card.c-red::before    { background: var(--red); }
+.kpi-card.c-green::before  { background: var(--green); }
+.kpi-card.c-purple::before { background: var(--purple); }
+
+.kpi-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text3);
+  margin-bottom: 8px;
+}
+
+.kpi-value {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+.kpi-sub {
+  font-size: 11px;
+  color: var(--text3);
+}
+
+.kpi-delta {
+  font-size: 11px;
+  margin-top: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+/* ── Grid layouts ── */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; margin-bottom: 16px; }
+.span-2 { grid-column: span 2; }
+.span-3 { grid-column: span 3; }
+
+/* ── Cards ── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.card-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.card-meta {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--text3);
+}
+
+/* ── Bar charts ── */
+.bar-chart { display: flex; flex-direction: column; gap: 6px; }
+
+.bar-group-label {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text3);
+  padding: 8px 0 4px;
+  border-top: 1px solid var(--border);
+  margin-top: 4px;
+}
+
+.bar-group-label:first-child { border-top: none; margin-top: 0; padding-top: 0; }
+
+.bar-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.bar-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--text2);
+  width: 54px;
+  flex-shrink: 0;
+  text-align: right;
+}
+
+.bar-track {
+  flex: 1;
+  height: 20px;
+  background: var(--surface2);
+  border-radius: 3px;
+  position: relative;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 3px;
+  position: relative;
+  transition: width 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 8px;
+}
+
+.bar-inner-val {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  color: rgba(0,0,0,0.7);
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+.bar-outer-val {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  color: var(--text3);
+  white-space: nowrap;
+  position: absolute;
+  left: calc(100% + 6px);
+}
+
+.bar-note-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--yellow);
+  flex-shrink: 0;
+  cursor: help;
+}
+
+/* ── Tables ── */
+table { width: 100%; border-collapse: collapse; }
+th {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text3);
+  text-align: left;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+}
+td {
+  padding: 9px 12px;
+  border-bottom: 1px solid rgba(39,39,42,0.5);
+  font-size: 12px;
+  vertical-align: middle;
+}
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: rgba(255,255,255,0.015); }
+.td-mono { font-family: 'JetBrains Mono', monospace; font-size: 11px; }
+.td-right { text-align: right; }
+.td-center { text-align: center; }
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 600;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.tag-red    { background: rgba(248,113,113,0.12); color: var(--red);    border: 1px solid rgba(248,113,113,0.25); }
+.tag-yellow { background: rgba(250,204,21,0.12);  color: var(--yellow); border: 1px solid rgba(250,204,21,0.25); }
+.tag-green  { background: rgba(74,222,128,0.12);  color: var(--green);  border: 1px solid rgba(74,222,128,0.25); }
+.tag-blue   { background: rgba(34,211,238,0.12);  color: var(--accent); border: 1px solid rgba(34,211,238,0.25); }
+.tag-purple { background: rgba(167,139,250,0.12); color: var(--purple); border: 1px solid rgba(167,139,250,0.25); }
+
+/* ── Alert cards ── */
+.alert {
+  border-left: 3px solid;
+  padding: 14px 16px;
+  border-radius: 0 var(--radius) var(--radius) 0;
+  margin-bottom: 12px;
+  background: var(--surface2);
+}
+
+.alert.danger { border-color: var(--red); }
+.alert.warn   { border-color: var(--yellow); }
+.alert.ok     { border-color: var(--green); }
+.alert.info   { border-color: var(--accent); }
+
+.alert-title {
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.alert-body { font-size: 12px; color: var(--text2); line-height: 1.5; }
+
+/* ── Glosario ── */
+.gloss-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.gloss-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+
+.gloss-term {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+.gloss-type {
+  display: inline-block;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--text3);
+  margin-bottom: 6px;
+  background: var(--surface2);
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+
+.gloss-def { font-size: 12px; color: var(--text2); line-height: 1.5; }
+.gloss-example { font-size: 11px; color: var(--text3); margin-top: 6px; font-style: italic; }
+
+/* ── Tooltip ── */
+#tooltip {
+  position: fixed;
+  background: #1c1c1f;
+  border: 1px solid var(--border2);
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: 11px;
+  color: var(--text);
+  pointer-events: none;
+  z-index: 999;
+  display: none;
+  max-width: 240px;
+  line-height: 1.5;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+}
+
+/* ── Legend ── */
+.legend {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: var(--text2);
+}
+
+.legend-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+/* ── Divider ── */
+.divider { border: none; border-top: 1px solid var(--border); margin: 20px 0; }
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 4px; }
+
+/* ── Timeline ── */
+.timeline { position: relative; padding-left: 24px; }
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 6px;
+  top: 6px;
+  bottom: 6px;
+  width: 1px;
+  background: var(--border);
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 18px;
+}
+
+.timeline-dot {
+  position: absolute;
+  left: -20px;
+  top: 4px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 2px solid var(--bg);
+}
+
+.timeline-date {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--text3);
+  margin-bottom: 3px;
+}
+
+.timeline-event {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.timeline-detail {
+  font-size: 11px;
+  color: var(--text3);
+  margin-top: 2px;
+}
+
+/* ── Country dots ── */
+.country-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 4px;
+}
+
+/* ── Responsive hint ── */
+@media (max-width: 1100px) {
+  .kpi-grid { grid-template-columns: repeat(3,1fr); }
+}
+</style>
+</head>
+<body>
+
+<div class="shell">
+
+<!-- ══ SIDEBAR ══ -->
+<nav class="sidebar">
+  <div class="sidebar-logo">
+    <div class="brand">Cueros Vélez</div>
+    <div class="title">Platform Billing Intelligence</div>
+    <div class="period">ENE 2025 → MAY 2026</div>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-label">Análisis</div>
+    <button class="nav-item active" onclick="navigate('overview')">
+      <span class="icon">◈</span> Resumen ejecutivo
+    </button>
+    <button class="nav-item" onclick="navigate('trends')">
+      <span class="icon">↗</span> Tendencias GMV
+    </button>
+    <button class="nav-item" onclick="navigate('costs')">
+      <span class="icon">◧</span> Estructura de costos
+    </button>
+    <button class="nav-item" onclick="navigate('countries')">
+      <span class="icon">◉</span> Por país
+    </button>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-label">Gestión</div>
+    <button class="nav-item" onclick="navigate('alerts')">
+      <span class="icon">⚠</span> Alertas activas
+      <span class="nav-badge">3</span>
+    </button>
+    <button class="nav-item" onclick="navigate('roadmap')">
+      <span class="icon">→</span> Plan de acción
+      <span class="nav-badge warn">6</span>
+    </button>
+    <button class="nav-item" onclick="navigate('timeline')">
+      <span class="icon">⊙</span> Eventos contractuales
+    </button>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-label">Referencia</div>
+    <button class="nav-item" onclick="navigate('glossary')">
+      <span class="icon">≡</span> Glosario VTEX
+      <span class="nav-badge ok">34</span>
+    </button>
+    <button class="nav-item" onclick="navigate('shopify')">
+      <span class="icon">⬡</span> Shopify — Velez Artisan
+      <span class="nav-badge warn">!</span>
+    </button>
+    <button class="nav-item" onclick="navigate('payouts')">
+      <span class="icon">$</span> Shopify Payouts
+      <span class="nav-badge warn">⚠</span>
+    </button>
+  </div>
+</nav>
+
+<!-- ══ MAIN ══ -->
+<div class="main">
+
+  <!-- Top bar -->
+  <div class="topbar">
+    <div class="topbar-title" id="topbar-title">Resumen ejecutivo</div>
+    <div class="topbar-meta">
+      <span class="badge-pill info">VTEX 17 meses · Shopify 9 meses</span>
+      <span class="badge-pill danger">3 alertas VTEX · 2 alertas Shopify</span>
+      <span class="badge-pill ok">Renegociación VTEX efectiva Nov 2025</span>
+    </div>
+  </div>
+
+  <!-- ══ PAGE: OVERVIEW ══ -->
+  <div id="page-overview" class="page active">
+
+    <div style="margin-bottom:20px">
+      <div class="section-heading">KPIs principales</div>
+      <div class="kpi-grid">
+        <div class="kpi-card c-accent">
+          <div class="kpi-label">Gasto total 2025</div>
+          <div class="kpi-value" style="color:var(--text)">COP 1.54B</div>
+          <div class="kpi-sub">12 meses completos</div>
+          <div class="kpi-delta" style="color:var(--yellow)">▲ incluye COP ~280M en retroativos</div>
+        </div>
+        <div class="kpi-card c-green">
+          <div class="kpi-label">Gasto 2026 (5 meses)</div>
+          <div class="kpi-value" style="color:var(--green)">COP 615M</div>
+          <div class="kpi-sub">Promedio COP 123M/mes</div>
+          <div class="kpi-delta" style="color:var(--green)">↓ Menor costo fijo post-renegociación</div>
+        </div>
+        <div class="kpi-card c-yellow">
+          <div class="kpi-label">Pico máximo facturado</div>
+          <div class="kpi-value" style="color:var(--yellow)">COP 211M</div>
+          <div class="kpi-sub">Diciembre 2025</div>
+          <div class="kpi-delta" style="color:var(--text3)">Black Friday + retros + Navidad</div>
+        </div>
+        <div class="kpi-card c-accent">
+          <div class="kpi-label">GMV B2C CO — Pico</div>
+          <div class="kpi-value" style="color:var(--accent)">COP 14.2B</div>
+          <div class="kpi-sub">Diciembre 2025</div>
+          <div class="kpi-delta" style="color:var(--green)">+180% vs enero 2025</div>
+        </div>
+        <div class="kpi-card c-purple">
+          <div class="kpi-label">Take rate efectivo</div>
+          <div class="kpi-value" style="color:var(--purple)">~1.0%</div>
+          <div class="kpi-sub">Promedio sobre GMV total</div>
+          <div class="kpi-delta" style="color:var(--yellow)">GT/PA hasta 1.5% por costo fijo</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <!-- Monthly billing chart -->
+      <div class="card span-2">
+        <div class="card-header">
+          <div class="card-title">Facturación mensual consolidada — todos los contratos</div>
+          <div class="card-meta">COP · MAX = 210.7M · ● = cobro extraordinario</div>
+        </div>
+        <div class="bar-chart" id="billing-chart"></div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Síntesis ejecutiva</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div class="alert info">
+            <div class="alert-title">📊 Estructura de costo estabilizada en 2026</div>
+            <div class="alert-body">La renegociación de Nov 2025 redujo el costo fijo mensual en ~USD 670 (~COP 2.5M). El tier pasó de ≥8 a ≥5 cuentas y desaparecieron qanappa y tanninoqa del cobro activo.</div>
+          </div>
+          <div class="alert warn">
+            <div class="alert-title">⚡ Cobros retroativos acumulados — validar urgente</div>
+            <div class="alert-body">4 meses consecutivos (Nov 25–Feb 26) con cargo "retroativo tarifa fija 2022>2024" de USD 1,500 c/u. Total: USD 6,000. Requiere confirmación de VTEX sobre si son cargos distintos o un error de duplicación.</div>
+          </div>
+          <div class="alert ok">
+            <div class="alert-title">✅ GMV Colombia en tendencia alcista sostenida</div>
+            <div class="alert-body">Mayo 2026 (COP 9.7B B2C) supera el promedio 2026 (COP 8.8B). Con este volumen existe poder de negociación real para un cap de take rate.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Distribución de factura tipo — Mayo 2026</div>
+          <div class="card-meta">Componentes de costo</div>
+        </div>
+        <div class="bar-chart" style="gap:8px">
+          <div class="bar-row">
+            <div class="bar-label" style="width:110px;text-align:left;font-size:11px;color:var(--text2)">Take Rate B2C CO</div>
+            <div class="bar-track">
+              <div class="bar-fill" style="width:57%;background:var(--accent)">
+                <span class="bar-inner-val">COP 77.3M</span>
+              </div>
+            </div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label" style="width:110px;text-align:left;font-size:11px;color:var(--text2)">Take Rate MKT CO</div>
+            <div class="bar-track">
+              <div class="bar-fill" style="width:6%;background:#0e9ab5">
+                <span class="bar-outer-val" style="color:var(--text3)">COP 8.2M</span>
+              </div>
+            </div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label" style="width:110px;text-align:left;font-size:11px;color:var(--text2)">Ambientes fijos</div>
+            <div class="bar-track">
+              <div class="bar-fill" style="width:5.5%;background:#3f3f46">
+                <span class="bar-outer-val" style="color:var(--text3)">~COP 7M</span>
+              </div>
+            </div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label" style="width:110px;text-align:left;font-size:11px;color:var(--text2)">Take Rate Perú</div>
+            <div class="bar-track">
+              <div class="bar-fill" style="width:8%;background:var(--purple)">
+                <span class="bar-outer-val" style="color:var(--text3)">COP 11.1M</span>
+              </div>
+            </div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label" style="width:110px;text-align:left;font-size:11px;color:var(--text2)">Take Rate Chile</div>
+            <div class="bar-track">
+              <div class="bar-fill" style="width:3%;background:#60a5fa">
+                <span class="bar-outer-val" style="color:var(--text3)">COP 3.98M</span>
+              </div>
+            </div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label" style="width:110px;text-align:left;font-size:11px;color:var(--text2)">Resto (GT/PA/CC)</div>
+            <div class="bar-track">
+              <div class="bar-fill" style="width:2%;background:#52525b">
+                <span class="bar-outer-val" style="color:var(--text3)">~COP 2M</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:16px;padding-top:12px;border-top:1px solid var(--border);font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text3)">
+          Colombia B2C representa <span style="color:var(--accent)">~57%</span> del total de la factura consolidada
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ══ PAGE: TRENDS ══ -->
+  <div id="page-trends" class="page">
+    <div class="section-heading">Evolución GMV por canal — Colombia</div>
+    <div class="grid-2" style="margin-bottom:16px">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">GMV B2C Colombia mensual (cuerosvelezco)</div>
+          <div class="card-meta">Take rate 0.8% · COP</div>
+        </div>
+        <div class="bar-chart" id="gmv-b2c-chart"></div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">GMV Marketplace Colombia mensual (Certified)</div>
+          <div class="card-meta">Take rate 0.5% · COP</div>
+        </div>
+        <div class="bar-chart" id="gmv-mkt-chart"></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Observaciones de tendencia</div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px">
+        <div class="alert info">
+          <div class="alert-title">Estacionalidad clara</div>
+          <div class="alert-body">Jul 2025 primer pico (~COP 11B) atribuible a temporada mitad de año. Nov–Dic 2025 pico sostenido (~COP 14B) por Black Friday + temporada navideña. Patrón predecible para proyección de costos.</div>
+        </div>
+        <div class="alert warn">
+          <div class="alert-title">Caída Abr 2025</div>
+          <div class="alert-body">Abril 2025 es el mes de menor GMV B2C del año (COP 5.0B), -22% vs marzo. Podría indicar un problema operativo puntual o natural post-Semana Santa. Vale la pena cruzar con datos de sesiones GA4.</div>
+        </div>
+        <div class="alert ok">
+          <div class="alert-title">Recuperación sólida 2026</div>
+          <div class="alert-body">Tras el pico de Dic 2025, el GMV base de 2026 se estabiliza en COP 8-9.7B. Mayo 2026 rompe levemente al alza, sugiriendo crecimiento orgánico continuo.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ PAGE: COSTS ══ -->
+  <div id="page-costs" class="page">
+    <div class="section-heading">Desglose de estructura de costos fijos</div>
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-header"><div class="card-title">Costo fijo mensual — 2026</div><div class="card-meta">USD/mes</div></div>
+        <table>
+          <thead><tr><th>Componente</th><th class="td-right">USD</th></tr></thead>
+          <tbody>
+            <tr><td>White Labels (3 × $20)</td><td class="td-mono td-right">$60</td></tr>
+            <tr><td>Ambientes adicionales (7 × $250)</td><td class="td-mono td-right">$1,750</td></tr>
+            <tr><td>Trade Policies adicionales (2 × $250)</td><td class="td-mono td-right">$500</td></tr>
+            <tr><td>Soporte y monitoreo</td><td class="td-mono td-right">$1,546</td></tr>
+            <tr><td style="color:var(--green)">Descuento qacuerosvelez</td><td class="td-mono td-right" style="color:var(--green)">−$75</td></tr>
+            <tr><td>Países adicionales (4 × $50)</td><td class="td-mono td-right">$200</td></tr>
+            <tr style="border-top:1px solid var(--border2)"><td><strong>Total fijo</strong></td><td class="td-mono td-right"><strong>$3,981</strong></td></tr>
+          </tbody>
+        </table>
+        <div style="margin-top:12px;padding:10px;background:rgba(250,204,21,0.06);border-radius:6px;border:1px solid rgba(250,204,21,0.15);font-size:11px;color:var(--text3)">
+          ⚠ Chile: cargo Master Data de ~$1,023/mes efectivo desde Jun 2026. Aún sin confirmar si es evitable.
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><div class="card-title">Ambientes activos por tier</div><div class="card-meta">Contrato Colombia</div></div>
+        <div style="margin-bottom:12px;font-size:11px;color:var(--text3)">Tier actual (desde Nov 2025): cuentas 1–4 = $0 · cuentas 5+ = $250 c/u</div>
+        <table>
+          <thead><tr><th>Cuenta</th><th>Tipo</th><th class="td-right">USD</th></tr></thead>
+          <tbody>
+            <tr><td class="td-mono" style="font-size:11px">cuerosvelez</td><td><span class="tag tag-blue">Main #1</span></td><td class="td-mono td-right" style="color:var(--green)">$0</td></tr>
+            <tr><td class="td-mono" style="font-size:11px">qacuerosvelez</td><td><span class="tag tag-purple">QA</span></td><td class="td-mono td-right" style="color:var(--green)">$0</td></tr>
+            <tr><td class="td-mono" style="font-size:11px">nappacol</td><td><span class="tag tag-purple">Brand</span></td><td class="td-mono td-right" style="color:var(--green)">$0</td></tr>
+            <tr><td class="td-mono" style="font-size:11px">cuerosvelezgt</td><td><span class="tag tag-purple">GT</span></td><td class="td-mono td-right" style="color:var(--green)">$0</td></tr>
+            <tr><td class="td-mono" style="font-size:11px">cuerosvelezpe</td><td><span class="tag tag-purple">PE</span></td><td class="td-mono td-right" style="color:var(--green)">$0</td></tr>
+            <tr style="background:rgba(34,211,238,0.03)"><td class="td-mono" style="font-size:11px">cuerosvelezpa</td><td><span class="tag tag-yellow">PA</span></td><td class="td-mono td-right" style="color:var(--yellow)">$250</td></tr>
+            <tr style="background:rgba(34,211,238,0.03)"><td class="td-mono" style="font-size:11px">cuerosvelezco</td><td><span class="tag tag-yellow">CO</span></td><td class="td-mono td-right" style="color:var(--yellow)">$250</td></tr>
+            <tr style="background:rgba(34,211,238,0.03)"><td class="td-mono" style="font-size:11px">velezartisanusa</td><td><span class="tag tag-yellow">US</span></td><td class="td-mono td-right" style="color:var(--yellow)">$250</td></tr>
+            <tr style="background:rgba(34,211,238,0.03)"><td class="td-mono" style="font-size:11px">qacuerosvelezus</td><td><span class="tag tag-yellow">QA-US</span></td><td class="td-mono td-right" style="color:var(--yellow)">$250</td></tr>
+            <tr style="background:rgba(34,211,238,0.03)"><td class="td-mono" style="font-size:11px">cuerosvelezcl</td><td><span class="tag tag-yellow">CL</span></td><td class="td-mono td-right" style="color:var(--yellow)">$250</td></tr>
+            <tr style="background:rgba(34,211,238,0.03)"><td class="td-mono" style="font-size:11px">cuerosvelezint</td><td><span class="tag tag-yellow">INT</span></td><td class="td-mono td-right" style="color:var(--yellow)">$250</td></tr>
+            <tr style="background:rgba(34,211,238,0.03)"><td class="td-mono" style="font-size:11px">cuerosvelezb2b</td><td><span class="tag tag-yellow">B2B</span></td><td class="td-mono td-right" style="color:var(--yellow)">$250</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><div class="card-title">Evolución costo fijo — histórico</div></div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div style="padding:12px;background:var(--surface2);border-radius:6px;border-left:3px solid var(--red)">
+            <div style="font-size:10px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--red);margin-bottom:4px">Ene–Abr 2025</div>
+            <div style="font-size:12px;color:var(--text)">USD 5,566/mes</div>
+            <div style="font-size:11px;color:var(--text3);margin-top:2px">Tier ≥8 cuentas + qanappa + tanninoqa + tarifa fija USD 1,500</div>
+          </div>
+          <div style="padding:12px;background:var(--surface2);border-radius:6px;border-left:3px solid var(--yellow)">
+            <div style="font-size:10px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--yellow);margin-bottom:4px">May–Oct 2025</div>
+            <div style="font-size:12px;color:var(--text)">USD 4,966/mes</div>
+            <div style="font-size:11px;color:var(--text3);margin-top:2px">Tier ≥8 cuentas + tarifa fija USD 1,500. qanappa/tanninoqa removidas.</div>
+          </div>
+          <div style="padding:12px;background:var(--surface2);border-radius:6px;border-left:3px solid var(--green)">
+            <div style="font-size:10px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--green);margin-bottom:4px">Nov 2025 → hoy</div>
+            <div style="font-size:12px;color:var(--text)">USD 3,981/mes</div>
+            <div style="font-size:11px;color:var(--text3);margin-top:2px">Renegociación: tier ≥5 cuentas. Tarifa fija USD 1,500 desaparece de recurrentes.</div>
+          </div>
+          <div style="padding:10px 12px;background:rgba(34,211,238,0.06);border-radius:6px;border:1px solid rgba(34,211,238,0.15)">
+            <div style="font-size:11px;color:var(--accent);font-weight:600">Ahorro estructural logrado</div>
+            <div style="font-size:11px;color:var(--text3);margin-top:2px">~USD 985/mes ≈ COP 3.7M/mes vs pico. Anualizado: COP ~44M/año.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ PAGE: COUNTRIES ══ -->
+  <div id="page-countries" class="page">
+    <div class="section-heading">Performance por país — Mayo 2026</div>
+    <div class="grid-4" style="margin-bottom:16px">
+      <div class="kpi-card c-accent">
+        <div class="kpi-label"><span class="country-dot" style="background:var(--co)"></span>Colombia</div>
+        <div class="kpi-value" style="font-size:18px;color:var(--accent)">~87%</div>
+        <div class="kpi-sub">del GMV total</div>
+        <div class="kpi-delta" style="color:var(--text3);font-size:10px">COP/GMV: 1.03%</div>
+      </div>
+      <div class="kpi-card c-purple">
+        <div class="kpi-label"><span class="country-dot" style="background:var(--pe)"></span>Perú</div>
+        <div class="kpi-value" style="font-size:18px;color:var(--purple)">~8.8%</div>
+        <div class="kpi-sub">del GMV total</div>
+        <div class="kpi-delta" style="color:var(--green);font-size:10px">Más eficiente: 0.94%</div>
+      </div>
+      <div class="kpi-card c-accent" style="--accent:#60a5fa">
+        <div class="kpi-label"><span class="country-dot" style="background:var(--cl)"></span>Chile</div>
+        <div class="kpi-value" style="font-size:18px;color:#60a5fa">~3.0%</div>
+        <div class="kpi-sub">del GMV total</div>
+        <div class="kpi-delta" style="color:var(--yellow);font-size:10px">⚠ Master Data riesgo</div>
+      </div>
+      <div class="kpi-card c-yellow">
+        <div class="kpi-label"><span class="country-dot" style="background:var(--gt)"></span>Guatemala + Panamá</div>
+        <div class="kpi-value" style="font-size:18px;color:var(--yellow)">~0.7%</div>
+        <div class="kpi-sub">del GMV total</div>
+        <div class="kpi-delta" style="color:var(--red);font-size:10px">Mayor costo relativo: 1.4–1.5%</div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">GMV por país — Mayo 2026</div>
+          <div class="card-meta">USD equivalente</div>
+        </div>
+        <div class="bar-chart" id="country-gmv-chart"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Eficiencia costo / GMV</div>
+          <div class="card-meta">% de VTEX sobre GMV generado</div>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>País</th>
+              <th class="td-right">GMV USD</th>
+              <th class="td-right">Factura USD</th>
+              <th class="td-right">Ratio</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="country-dot" style="background:var(--co)"></span>Colombia</td>
+              <td class="td-mono td-right">~3,177K</td>
+              <td class="td-mono td-right">~32.8K</td>
+              <td class="td-mono td-right" style="color:var(--green)">1.03%</td>
+              <td><span class="tag tag-green">Eficiente</span></td>
+            </tr>
+            <tr>
+              <td><span class="country-dot" style="background:var(--pe)"></span>Perú</td>
+              <td class="td-mono td-right">~320K</td>
+              <td class="td-mono td-right">~3.0K</td>
+              <td class="td-mono td-right" style="color:var(--green)">0.94%</td>
+              <td><span class="tag tag-green">Más eficiente</span></td>
+            </tr>
+            <tr>
+              <td><span class="country-dot" style="background:var(--cl)"></span>Chile</td>
+              <td class="td-mono td-right">~108K</td>
+              <td class="td-mono td-right">~1.1K</td>
+              <td class="td-mono td-right" style="color:var(--green)">1.0%</td>
+              <td><span class="tag tag-yellow">Vigilar MD</span></td>
+            </tr>
+            <tr>
+              <td><span class="country-dot" style="background:var(--gt)"></span>Guatemala</td>
+              <td class="td-mono td-right">~12.9K</td>
+              <td class="td-mono td-right">~182</td>
+              <td class="td-mono td-right" style="color:var(--yellow)">1.41%</td>
+              <td><span class="tag tag-yellow">Revisar ROI</span></td>
+            </tr>
+            <tr>
+              <td><span class="country-dot" style="background:var(--pa)"></span>Panamá</td>
+              <td class="td-mono td-right">~11K</td>
+              <td class="td-mono td-right">~163</td>
+              <td class="td-mono td-right" style="color:var(--red)">1.48%</td>
+              <td><span class="tag tag-red">Ineficiente</span></td>
+            </tr>
+          </tbody>
+        </table>
+        <div style="margin-top:12px;font-size:11px;color:var(--text3)">El alto costo relativo de GT/PA se debe al peso del costo fijo de USD 50/mes sobre una base de GMV pequeña, no a una tarifa diferente.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ PAGE: ALERTS ══ -->
+  <div id="page-alerts" class="page">
+    <div class="section-heading">Alertas activas — requieren acción</div>
+    <div class="grid-2">
+      <div>
+        <div class="alert danger" style="margin-bottom:14px">
+          <div class="alert-title" style="color:var(--red)">🔴 CRÍTICO — Master Data Chile, cargo nuevo desde Jun 2026</div>
+          <div class="alert-body">
+            <strong>Qué pasó:</strong> En Mayo 2026 Chile generó 9,983,824 documentos "no nativos" en VTEX Master Data. El cargo fue de USD 1,023.38 pero fue exonerado al 100% por ser el primer ciclo de facturación.<br><br>
+            <strong>Impacto desde Junio:</strong> ~USD 1,023/mes ≈ COP 3.8M/mes ≈ COP 45M/año si no se corrige.<br><br>
+            <strong>Causa probable:</strong> Eventos de comportamiento de usuario (clics, sesiones, wishlist) o un job de sincronización mal configurado que escribe en Master Data en lugar de un sistema externo.<br><br>
+            <strong>Acción:</strong> Auditar en VTEX Admin → Master Data → qué entidad acumula el volumen. Verificar si hay un contrato con franquicia de documentos no activado.
+          </div>
+        </div>
+
+        <div class="alert danger">
+          <div class="alert-title" style="color:var(--red)">🔴 CRÍTICO — Cobros retroativos USD 1,500 en 4 meses consecutivos</div>
+          <div class="alert-body">
+            <strong>Qué aparece:</strong> Nov 2025, Dic 2025, Ene 2026 y Feb 2026 incluyen un cargo de USD 1,500 etiquetado como "Cobro ref. retroativo de tarifa fija 2022 > 2024".<br><br>
+            <strong>Escenario A (legítimo):</strong> VTEX cobró la tarifa mensual fija de USD 1,500 que se debía desde 2022–2024 de forma escalonada durante 4 meses. Total retroactivo: USD 6,000 (~COP 22M).<br><br>
+            <strong>Escenario B (error):</strong> Es el mismo retroactivo cobrado 4 veces. Implicaría un reclamo de USD 4,500 (~COP 16.5M).<br><br>
+            <strong>Acción:</strong> Solicitar a VTEX CSM el detalle del período que cubre cada cobro retroactivo. Sin ese desglose no se puede determinar si son válidos.
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="alert warn" style="margin-bottom:14px">
+          <div class="alert-title" style="color:var(--yellow)">🟡 MEDIO — Guatemala: rentabilidad marginal del canal</div>
+          <div class="alert-body">
+            <strong>Situación:</strong> GMV Mayo 2026 de 98,532 GTQ ≈ USD 12,900. Costo total VTEX: ~USD 182 (fijo $50 + take rate $103). Ratio: 1.41% del GMV.<br><br>
+            <strong>Problema de fondo:</strong> Con un GMV de ese tamaño, el costo fijo pesa desproporcionadamente. Para que Guatemala iguale la eficiencia de Colombia (1.03%), el GMV mensual debería superar USD ~18,000 (<em>solo el fijo de $50 ya representa 0.39% del GMV actual</em>).<br><br>
+            <strong>Acción:</strong> Cruzar con equipo comercial: ¿hay proyección de crecimiento GT para H2 2026? Si no hay un plan concreto, evaluar cierre del ambiente o consolidación de operación.
+          </div>
+        </div>
+
+        <div class="alert warn">
+          <div class="alert-title" style="color:var(--yellow)">🟡 MEDIO — Trade Policies con bajo retorno</div>
+          <div class="alert-body">
+            <strong>nappacol — Política Adicional Id:6:</strong> USD 250/mes activa en todos los meses analizados. Sin canal visible de GMV asociado a nappacol en las facturas recientes.<br><br>
+            <strong>cuerosvelezco — Quiero Id:5:</strong> USD 250/mes. No hay take rate de Quiero visible en las facturas, lo que sugiere GMV nulo o despreciable en este marketplace.<br><br>
+            <strong>Costo combinado:</strong> USD 500/mes ≈ COP 1.9M/mes ≈ COP 22M/año por dos canales potencialmente inactivos.<br><br>
+            <strong>Acción:</strong> Verificar en VTEX Admin → Órdenes → filtrar por policy Id:5 y Id:6. Si el GMV de los últimos 3 meses es cero, solicitar baja de las políticas.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ PAGE: ROADMAP ══ -->
+  <div id="page-roadmap" class="page">
+    <div class="section-heading">Plan de acción — 6 iniciativas priorizadas</div>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:32px">#</th>
+          <th>Acción</th>
+          <th>Responsable</th>
+          <th>Plazo</th>
+          <th>Impacto estimado</th>
+          <th>Esfuerzo</th>
+          <th>Estado</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="td-mono" style="color:var(--red);font-weight:700">01</td>
+          <td><strong>Auditar fuente de 9.98M documentos Master Data Chile</strong><br><span style="font-size:11px;color:var(--text3)">Identificar entidad en VTEX Admin. Verificar si hay franquicia en contrato.</span></td>
+          <td>Equipo técnico VTEX</td>
+          <td class="td-mono" style="color:var(--red)">Antes 10 Jul</td>
+          <td style="color:var(--green)">COP ~45M/año evitables</td>
+          <td><span class="tag tag-green">Bajo</span></td>
+          <td><span class="tag tag-red">Urgente</span></td>
+        </tr>
+        <tr>
+          <td class="td-mono" style="color:var(--red);font-weight:700">02</td>
+          <td><strong>Validar 4 cobros retroativos USD 1,500 (Nov 25–Feb 26)</strong><br><span style="font-size:11px;color:var(--text3)">Solicitar a VTEX el desglose de período que cubre cada cargo. Confirmar si son distintos o duplicados.</span></td>
+          <td>Jhon / Legal / VTEX CSM</td>
+          <td class="td-mono" style="color:var(--red)">Inmediato</td>
+          <td style="color:var(--green)">USD 4,500 en riesgo</td>
+          <td><span class="tag tag-green">Bajo</span></td>
+          <td><span class="tag tag-red">Urgente</span></td>
+        </tr>
+        <tr>
+          <td class="td-mono" style="color:var(--yellow);font-weight:700">03</td>
+          <td><strong>Verificar GMV de Trade Policies nappacol Id:6 y Quiero Id:5</strong><br><span style="font-size:11px;color:var(--text3)">Filtrar órdenes por policy en VTEX Admin. Si GMV = 0 últimos 3 meses → dar de baja.</span></td>
+          <td>Jhon / Operaciones</td>
+          <td class="td-mono">Jul 2026</td>
+          <td style="color:var(--green)">USD 500/mes = COP 22M/año</td>
+          <td><span class="tag tag-green">Bajo</span></td>
+          <td><span class="tag tag-yellow">Pendiente</span></td>
+        </tr>
+        <tr>
+          <td class="td-mono" style="color:var(--yellow);font-weight:700">04</td>
+          <td><strong>Evaluar ROI de Guatemala — decisión de continuidad</strong><br><span style="font-size:11px;color:var(--text3)">Cruzar proyección comercial H2 2026 con umbral de eficiencia. GMV objetivo &gt; USD 18K/mes para paridad.</span></td>
+          <td>Digital + Comercial GT</td>
+          <td class="td-mono">Jul 2026</td>
+          <td style="color:var(--yellow)">Decisión estratégica</td>
+          <td><span class="tag tag-yellow">Medio</span></td>
+          <td><span class="tag tag-yellow">Pendiente</span></td>
+        </tr>
+        <tr>
+          <td class="td-mono" style="color:var(--accent);font-weight:700">05</td>
+          <td><strong>Negociar cap de take rate Colombia B2C</strong><br><span style="font-size:11px;color:var(--text3)">Con GMV B2C ~COP 9.7B/mes, hay poder real. Objetivo: reducir de 0.8% a 0.65–0.7% sobre el excedente de COP 8B.</span></td>
+          <td>Jhon / Finanzas / VTEX AM</td>
+          <td class="td-mono">Q3 2026</td>
+          <td style="color:var(--green)">COP 5–10M/mes potenciales</td>
+          <td><span class="tag tag-red">Alto</span></td>
+          <td><span class="tag tag-purple">Estratégico</span></td>
+        </tr>
+        <tr>
+          <td class="td-mono" style="color:var(--accent);font-weight:700">06</td>
+          <td><strong>Dashboard mensual automatizado costo VTEX / GMV</strong><br><span style="font-size:11px;color:var(--text3)">Power BI conectado a facturas VTEX + GA4. Alerta automática cuando costo/GMV &gt; 1.2% por país.</span></td>
+          <td>Analytics</td>
+          <td class="td-mono">Q3 2026</td>
+          <td style="color:var(--text3)">Visibilidad operativa</td>
+          <td><span class="tag tag-yellow">Medio</span></td>
+          <td><span class="tag tag-blue">Planificar</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ══ PAGE: TIMELINE ══ -->
+  <div id="page-timeline" class="page">
+    <div class="section-heading">Eventos contractuales relevantes — cronología</div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-dot" style="background:var(--red)"></div>
+            <div class="timeline-date">Ene–Abr 2025</div>
+            <div class="timeline-event">Estructura inicial más costosa</div>
+            <div class="timeline-detail">Tier ≥8 cuentas activo. qanappa (USD 250) + tanninoqa (USD 250) facturadas. Tarifa mensual fija USD 1,500. Total fijo: ~USD 5,566/mes.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot" style="background:var(--yellow)"></div>
+            <div class="timeline-date">May 2025</div>
+            <div class="timeline-event">Eliminación de cuentas qanappa y tanninoqa</div>
+            <div class="timeline-detail">Desaparecen del listado de cobro. Ahorro: USD 500/mes (~COP 2M/mes). Probablemente asociado a cierre o consolidación de operación Tannino/Nappa QA.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot" style="background:var(--yellow)"></div>
+            <div class="timeline-date">Sep 2025</div>
+            <div class="timeline-event">Nueva White Label: qacuerosvelezdarkstore</div>
+            <div class="timeline-detail">Aparece en factura con USD 20/mes. Sube el total de WL de USD 40 a USD 60. Asociado al proyecto Dark Store.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot" style="background:var(--green)"></div>
+            <div class="timeline-date">Nov 2025</div>
+            <div class="timeline-event">Renegociación contractual — cambio de tier</div>
+            <div class="timeline-detail">Tier pasa de "≥8 cuentas = $250" a "cuentas 1–4 = $0, cuentas 5+ = $250". Además desaparece la "Tarifa mensual fija USD 1,500" como cargo recurrente. Ahorro neto: ~USD 985/mes.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot" style="background:var(--red)"></div>
+            <div class="timeline-date">Nov 2025 – Feb 2026</div>
+            <div class="timeline-event">Cobros retroativos "2022 > 2024" — 4 meses</div>
+            <div class="timeline-detail">USD 1,500/mes etiquetado como retroactivo de tarifa fija. Aparece en Nov 2025, Dic 2025, Ene 2026 y Feb 2026. Total: USD 6,000. Validación pendiente.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot" style="background:var(--red)"></div>
+            <div class="timeline-date">Dic 2025</div>
+            <div class="timeline-event">Cobro retroativo por cuentas inactivas</div>
+            <div class="timeline-detail">"Cobro retroativo ref. cuentas inactivas (tanninoqa + qanappa)" — USD 2,775. Aparece junto al retroactivo de tarifa fija. Factura más alta de todo el período: COP 211M.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot" style="background:var(--yellow)"></div>
+            <div class="timeline-date">May 2026</div>
+            <div class="timeline-event">Primer cargo Master Data Chile — exonerado</div>
+            <div class="timeline-detail">9,983,824 documentos no nativos. Cargo: USD 1,023.38. Exonerado 100% por ser el primer ciclo. A partir de Jun 2026 el cargo será real.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><div class="card-title">Facturas con cargos extraordinarios</div></div>
+        <table>
+          <thead><tr><th>Mes</th><th>Cargo extra</th><th class="td-right">USD</th><th>Tipo</th></tr></thead>
+          <tbody>
+            <tr><td class="td-mono">Ene–Oct 25</td><td>Tarifa mensual fija recurrente</td><td class="td-mono td-right">1,500</td><td><span class="tag tag-yellow">Recurrente</span></td></tr>
+            <tr><td class="td-mono">Nov 2025</td><td>Retro tarifa fija 2022>2024</td><td class="td-mono td-right">1,500</td><td><span class="tag tag-red">Retroactivo</span></td></tr>
+            <tr><td class="td-mono">Dic 2025</td><td>Retro tarifa fija + inactivas</td><td class="td-mono td-right">4,275</td><td><span class="tag tag-red">Retroactivo</span></td></tr>
+            <tr><td class="td-mono">Ene 2026</td><td>Retro tarifa fija 2022>2024</td><td class="td-mono td-right">1,500</td><td><span class="tag tag-red">Por validar</span></td></tr>
+            <tr><td class="td-mono">Feb 2026</td><td>Retro tarifa fija 2022>2024</td><td class="td-mono td-right">1,500</td><td><span class="tag tag-red">Por validar</span></td></tr>
+            <tr><td class="td-mono">May 2026</td><td>Master Data Chile (exonerado)</td><td class="td-mono td-right">0</td><td><span class="tag tag-yellow">Próximo riesgo</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ PAGE: GLOSSARY ══ -->
+  <div id="page-glossary" class="page">
+    <div class="section-heading">Glosario — Terminología VTEX en facturas</div>
+
+    <div style="margin-bottom:20px;padding:14px 16px;background:rgba(34,211,238,0.06);border-radius:var(--radius);border:1px solid rgba(34,211,238,0.15);font-size:12px;color:var(--text2)">
+      Este glosario cubre todos los conceptos que aparecen en las facturas VTEX de Cueros Vélez. Los términos están organizados por categoría funcional.
+    </div>
+
+    <div style="margin-bottom:22px">
+      <div class="section-heading">Conceptos de facturación</div>
+      <div class="gloss-grid">
+
+        <div class="gloss-item">
+          <div class="gloss-term">Take Rate</div>
+          <div class="gloss-type">Cargo variable</div>
+          <div class="gloss-def">Porcentaje que VTEX cobra sobre el GMV (Gross Merchandise Value) procesado a través de la plataforma. Es el componente más importante de la factura y varía según el canal de venta.</div>
+          <div class="gloss-example">Ejemplo: Take Rate B2C 0.8% sobre COP 9.7B = COP 77.3M</div>
+        </div>
+
+        <div class="gloss-item">
+          <div class="gloss-term">GMV (Gross Merchandise Value)</div>
+          <div class="gloss-type">Base de cálculo</div>
+          <div class="gloss-def">Valor bruto total de mercancía vendida a través de VTEX en el período. Incluye todos los pedidos completados, sin descontar devoluciones ni descuentos de la plataforma. Es la base sobre la que se aplica el take rate.</div>
+          <div class="gloss-example">Ejemplo: GMV B2C Colombia Mayo 2026 = COP 9,665,567,378</div>
+        </div>
+
+        <div class="gloss-item">
+          <div class="gloss-term">Tasa mensual fija de mantenimiento</div>
+          <div class="gloss-type">Cargo fijo</div>
+          <div class="gloss-def">Cobro mensual recurrente por mantener activo cada ambiente (cuenta), política comercial o seller en la plataforma VTEX, independientemente del volumen transaccional. No varía con el GMV.</div>
+          <div class="gloss-example">Ejemplo: COP 250 USD/mes por cuenta adicional en tier ≥5</div>
+        </div>
+
+        <div class="gloss-item">
+          <div class="gloss-term">Tarifa mensual fija</div>
+          <div class="gloss-type">Cargo fijo contractual</div>
+          <div class="gloss-def">Cargo base del contrato VTEX, negociado por Cueros Vélez en su modalidad Enterprise. Durante 2025 apareció como USD 1,500/mes. A partir de la renegociación de noviembre 2025 fue eliminado como cargo recurrente, apareciendo solo como cobro retroactivo.</div>
+          <div class="gloss-example">Ver: "Tarifa mensual fija USD 1,500" en facturas Ene–Oct 2025</div>
+        </div>
+
+        <div class="gloss-item">
+          <div class="gloss-term">Cobro retroactivo</div>
+          <div class="gloss-type">Cargo extraordinario</div>
+          <div class="gloss-def">Cargo aplicado en el período actual pero correspondiente a períodos anteriores no facturados o facturados incorrectamente. En el caso de Cueros Vélez, VTEX aplicó retroactivos de la "tarifa fija 2022>2024" durante 4 meses consecutivos (Nov 2025–Feb 2026). Su validez está pendiente de confirmación.</div>
+          <div class="gloss-example">USD 1,500/mes × 4 meses = USD 6,000 en retroativos</div>
+        </div>
+
+        <div class="gloss-item">
+          <div class="gloss-term">Master Data</div>
+          <div class="gloss-type">Servicio VTEX</div>
+          <div class="gloss-def">Base de datos flexible de VTEX para almacenar entidades personalizadas (perfiles de clientes, wishlists, datos de navegación, etc.). VTEX cobra por el número de documentos "no nativos" almacenados que superan la franquicia del contrato. En Chile generó 9.98M documentos en Mayo 2026.</div>
+          <div class="gloss-example">Cargo mayo 2026: USD 1,023.38 por 9,983,824 docs. Exonerado primer mes.</div>
+        </div>
+
+      </div>
+    </div>
+
+    <div style="margin-bottom:22px">
+      <div class="section-heading">Tipos de cuenta y ambiente</div>
+      <div class="gloss-grid">
+
+        <div class="gloss-item">
+          <div class="gloss-term">Main Account</div>
+          <div class="gloss-type">Tipo de cuenta</div>
+          <div class="gloss-def">Cuenta principal en el ecosistema VTEX. La primera (cuerosvelez) no tiene costo. Las siguientes se facturan según el tier contractual. Cada país opera bajo una Main Account separada, lo que permite facturación y configuración independiente.</div>
+          <div class="gloss-example">cuerosvelez (gratis), cuerosvelezco ($250/mes), cuerosvelezpe ($0 en tier actual)</div>
+        </div>
+
+        <div class="gloss-item">
+          <div class="gloss-term">WhiteLabel</div>
+          <div class="gloss-type">Tipo de cuenta</div>
+          <div class="gloss-def">Cuenta subsidiaria de una Main Account que opera con marca propia o bajo un subdominio personalizado. En Cueros Vélez existen 3 WL activas: dos de QA y una de Dark Store. Cada WL cuesta USD 20/mes independientemente del GMV.</div>
+          <div class="gloss-example">qacuerosvelezwl001, qacuerosvelezwl000, qacuerosvelezdarkstore</div>
+        </div>
+
+        <div class="gloss-item">
+          <div class="gloss-term">Trade Policy (Política Comercial)</div>
+          <div class="gloss-type">Configuración</div>
+          <div class="gloss-def">Conjunto de reglas que define precios, catálogo, pagos y logística para un canal de venta específico. VTEX cobra por las políticas adicionales a la Main. Las "Certified Trade Policies" (marketplaces certificados como MercadoLibre, Dafiti) son gratuitas; las "adicionales" no certificadas cuestan USD 250/mes.</div>
+          <div class="gloss-example">Quiero (Id:5) y nappacol Adicional (Id:6) = USD 500/mes total</div>
+        </div>
+
+        <div class="gloss-item">
+          <div class="gloss-term">Certified Trade Policy</div>
+          <div class="gloss-type">Política comercial sin costo</div>
+          <div class="gloss-def">Política comercial para un marketplace que ha firmado un acuerdo oficial con VTEX. Incluye MercadoLibre, Dafiti (múltiples IDs), Falabella, Addi MKP. Estas políticas no generan costo adicional, a diferencia de las políticas no certificadas.</div>
+          <div class="gloss-example">MercadoLibre Id:2, Dafiti 5238 Id:3, Falabella Id:3 (Chile) = $0</div>
+        </div>
+
+      </div>
+    </div>
+
+    <div style="margin-bottom:22px">
+      <div class="section-heading">Canales de venta (fuentes de GMV)</div>
+      <div class="gloss-grid">
+
+        <div class="gloss-item">
+          <div class="gloss-term">B2C (Business to Consumer)</div>
+          <div class="gloss-type">Canal · Take rate 0.8%</div>
+          <div class="gloss-def">Ventas directas al consumidor final a través de la tienda online propia de Cueros Vélez (cuerosvelez.com y equivalentes por país). Es el canal de mayor GMV y el que más take rate genera. Take rate 0.8% sobre el GMV.</div>
+          <div class="gloss-example">GMV B2C Colombia Mayo 2026: COP 9,665M → Take Rate: COP 77.3M</div>
+        </div>
+
+        <div class="gloss-item">
+          <div class="gloss-term">CertifiedMarketplace</div>
+          <div class="gloss-type">Canal · Take rate 0.5%</div>
+          <div class="gloss-def">Ventas a través de marketplaces oficialmente certificados por VTEX (MercadoLibre, Dafiti, etc.). La tienda de Cueros Vélez actúa como seller dentro del marketplace. Take rate reducido del 0.5% porque parte del margen ya va al marketplace.</div>
+          <div class="gloss-example">GMV MKT Colombia Mayo 2026: COP 1,631M → Take Rate: COP 8.2M</div>
+        </div>
+
+        <div class="gloss-item">
+          <div class="gloss-term">CallCenter</div>
+          <div class="gloss-type">Canal · Take rate 0.5%</div>
+          <div class="gloss-def">Pedidos ingresados a través del canal telefónico de atención al cliente, que utiliza la plataforma VTEX como backend. Take rate de 0.5%. En Colombia, este canal representa ~COP 390M/mes de GMV.</div>
+          <div class="gloss-example">GMV CallCenter Colombia Mayo 2026: COP 391M → Take Rate: COP 2.5M</div>
+        </div>
+
+        <div class="gloss-item">
+          <div class="gloss-term">B2B (Business to Business)</div>
+          <div class="gloss-type">Canal · Take rate 0.5%</div>
+          <div class="gloss-def">Ventas corporativas a empresas a través de cuerosvelezb2b. Take rate del 0.5% por las menores márgenes del canal. En mayo 2026 el GMV fue de COP 3.2M, relativamente bajo.</div>
+          <div class="gloss-example">GMV B2B Colombia Mayo 2026: COP 3.18M → Take Rate: COP 15.9K</div>
+        </div>
+
+        <div class="gloss-item">
+          <div class="gloss-term">InStore</div>
+          <div class="gloss-type">Canal · Take rate 0%</div>
+          <div class="gloss-def">Ventas realizadas en puntos de venta físicos utilizando VTEX como POS (Point of Sale). En todos los meses analizados el GMV InStore aparece en cero, lo que sugiere que las tiendas físicas de Cueros Vélez no están integradas actualmente con VTEX.</div>
+          <div class="gloss-example">Consistentemente COP 0 en todos los períodos analizados.</div>
+        </div>
+
+        <div class="gloss-item">
+          <div class="gloss-term">OnHandsFulfillment</div>
+          <div class="gloss-type">Canal · Take rate variable</div>
+          <div class="gloss-def">Modelo donde VTEX gestiona el fulfillment directamente (picking, packing, despacho). En todos los períodos analizados aparece en cero, indicando que Cueros Vélez maneja su propio fulfillment sin delegar esta función a VTEX.</div>
+          <div class="gloss-example">Consistentemente USD/COP 0 en todos los períodos analizados.</div>
+        </div>
+
+      </div>
+    </div>
+
+    <div>
+      <div class="section-heading">Sellers y estructura de marketplace</div>
+      <div class="gloss-grid">
+
+        <div class="gloss-item">
+          <div class="gloss-term">ExternalSeller</div>
+          <div class="gloss-type">Tipo de seller · Take rate 0%</div>
+          <div class="gloss-def">Vendedor externo que utiliza la plataforma de Cueros Vélez como marketplace para vender sus propios productos. Cueros Vélez actuaría como "parent account" y el seller como "child account". No hay GMV de este tipo en ningún período, lo que indica que Cueros Vélez no opera un marketplace abierto a terceros.</div>
+        </div>
+
+        <div class="gloss-item">
+          <div class="gloss-term">SellerPortal</div>
+          <div class="gloss-type">Módulo · Take rate variable</div>
+          <div class="gloss-def">Portal de gestión para sellers que operan dentro del ecosistema VTEX. En Cueros Vélez aparece con GMV cero, consistente con la ausencia de sellers externos en la operación.</div>
+        </div>
+
+        <div class="gloss-item">
+          <div class="gloss-term">InternalCertifiedSeller / InternalCertifiedMarketplace</div>
+          <div class="gloss-type">Tipo de cuenta</div>
+          <div class="gloss-def">Relación parent-child entre cuentas del mismo grupo empresarial dentro de VTEX. Cueros Vélez podría usar este esquema si, por ejemplo, nappacol vendiera a través de cuerosvelezco como marketplace. Actualmente sin GMV activo en estos canales.</div>
+        </div>
+
+        <div class="gloss-item">
+          <div class="gloss-term">SalesAppDeliveredByMainAccount</div>
+          <div class="gloss-type">Canal · Take rate variable</div>
+          <div class="gloss-def">Ventas realizadas a través de la app de ventas (usualmente para fuerza de ventas o vendedores en campo) donde el despacho y facturación corren por la cuenta principal. Consistentemente en cero en el portfolio de Cueros Vélez.</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ══ SHOPIFY GLOSSARY ══ -->
+    <div style="margin-top:32px">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">
+        <div style="font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent)">Shopify</div>
+        <div style="flex:1;height:1px;background:var(--border)"></div>
+        <div style="font-size:10px;color:var(--text3)">Velez Artisan USA · velezartisanusa</div>
+      </div>
+      <div style="margin-bottom:16px;padding:12px 14px;background:rgba(34,211,238,0.05);border-radius:var(--radius);border:1px solid rgba(34,211,238,0.12);font-size:12px;color:var(--text2)">
+        Términos que aparecen en las facturas mensuales de Shopify y en el reporte de payouts (liquidaciones). Organizado en dos bloques: facturación de plataforma y liquidaciones de pagos.
+      </div>
+    </div>
+
+    <div style="margin-bottom:22px">
+      <div class="section-heading">Facturación de plataforma Shopify</div>
+      <div class="gloss-grid">
+
+        <div class="gloss-item">
+          <div class="gloss-term">Plan Advanced</div>
+          <div class="gloss-type">Suscripción · $399 USD/mes</div>
+          <div class="gloss-def">Plan empresarial de Shopify que incluye tienda online ilimitada, hasta 15 cuentas de staff, reportes avanzados, calculadora de envíos de terceros y — lo más relevante — la tasa de procesamiento de pagos más baja del ecosistema standard: 2.4% por transacción con Shopify Payments. Sin límite de productos ni de volumen de ventas.</div>
+          <div class="gloss-example">Velez Artisan paga $399/mes desde Sep 2025. No ha cambiado de plan en todo el período analizado.</div>
+        </div>
+
+        <div class="gloss-item">
+          <div class="gloss-term">Shopify Payments</div>
+          <div class="gloss-type">Procesador de pagos nativo</div>
+          <div class="gloss-def">Pasarela de pago integrada de Shopify que elimina el cargo adicional por gateway externo (0.5% en plan Advanced). Procesa tarjetas de crédito/débito directamente. Las liquidaciones aparecen en el reporte de payouts con bank reference. La tasa base para el plan Advanced es 2.4% + $0.00 por transacción en tarjetas online.</div>
+          <div class="gloss-example">Fee rate observado en Velez Artisan: ~3.31% promedio (superior al 2.4% base), indicando que parte del volumen pasa por gateway externo o incluye transacciones internacionales.</div>
+        </div>
+
+        <div class="gloss-item">
+          <div class="gloss-term">Matrixify (app)</div>
+          <div class="gloss-type">Aplicación de terceros · $50 USD/mes (plan Big)</div>
+          <div class="gloss-def">Herramienta de importación y exportación masiva de datos en Shopify: productos, colecciones, clientes, pedidos, metafields e inventario en formatos Excel/CSV. El plan "Big" permite archivos de hasta 10,000 filas y 10 trabajos simultáneos. Útil para migraciones de catálogo, actualizaciones masivas de precios o sincronización con sistemas externos. Aparece en factura desde Noviembre 2025.</div>
+          <div class="gloss-example">Riesgo identificado: $50/mes como gasto recurrente aunque el uso sea puntual. Se puede cancelar y reactivar por ciclo de 30 días si el uso no es continuo.</div>
+        </div>
+
+        <div class="gloss-item">
+          <div class="gloss-term">Feedyio (app)</div>
+          <div class="gloss-type">Aplicación de terceros · $19.99–$29.99 USD/mes</div>
+          <div class="gloss-def">Generador de product feeds para canales de comparación de precios y marketplaces: Google Shopping, Facebook/Meta Catalog, Pinterest, TikTok Shop, entre otros. El plan Advanced ($19.99) cubre feeds básicos; el plan Pro ($29.99) agrega feeds más complejos, mayor frecuencia de actualización y soporte para canales adicionales. Velez Artisan hizo upgrade de Advanced a Pro entre Dic 2025 y Feb 2026 con un ciclo de solapamiento en Enero.</div>
+          <div class="gloss-example">Presente desde Dic 2025. Upgrade a Pro consolidado en Feb 2026. Costo actual: $29.99/mes.</div>
+        </div>
+
+        <div class="gloss-item">
+          <div class="gloss-term">Shopify Email (Mensajería)</div>
+          <div class="gloss-type">Canal de automatización · Gratuito hasta umbral</div>
+          <div class="gloss-def">Herramienta nativa de Shopify para envío de emails de marketing y automatizaciones. En el plan Advanced, los primeros 10,000 emails/mes son gratuitos; el excedente se cobra a $0.001 por email. Aparece en factura como "Mensajería" con $0.00 si no se supera el umbral. Los flujos activos incluyen: welcome discount, abandoned cart, browse abandonment, winback y campañas puntuales.</div>
+          <div class="gloss-example">May 2026: 2,977 emails enviados en 6 flujos activos → $0.00 (dentro del tier gratuito). Si el volumen supera 10,000/mes, el costo adicional sería mínimo (~$0.001/email).</div>
+        </div>
+
+        <div class="gloss-item">
+          <div class="gloss-term">Ciclo de facturación de 30 días</div>
+          <div class="gloss-type">Modelo de cobro</div>
+          <div class="gloss-def">Shopify factura por ciclos de 30 días desde la fecha de activación del plan (no necesariamente el primero de cada mes). Para Velez Artisan el ciclo cierra el 28–29 de cada mes. Las apps pueden tener ciclos distintos al plan base, lo que explica por qué Matrixify y Feedyio tienen fechas de inicio y fin diferentes al plan Advanced en la misma factura.</div>
+          <div class="gloss-example">Factura May 2026: plan Advanced (28 abr–28 may), Matrixify (6 abr–6 may), Feedyio Pro (23 abr–23 may) — tres ciclos distintos en la misma factura.</div>
+        </div>
+
+        <div class="gloss-item">
+          <div class="gloss-term">Crédito de aplicación</div>
+          <div class="gloss-type">Abono en factura</div>
+          <div class="gloss-def">Crédito emitido por Shopify o por el desarrollador de una app para compensar un cobro previo incorrecto, un período no usado, o un descuento aplicado al cambiar de plan. Aparece como línea negativa en la sección "Crédito" de la factura. En Enero 2026 se aplicó un crédito de −$15.33, probablemente por los días solapados entre el plan Advanced de Feedyio y el Pro al hacer el upgrade.</div>
+          <div class="gloss-example">Ene 2026: crédito de app −$15.33 aplicado. Reducción total de factura de $499.99 a $483.65.</div>
+        </div>
+
+        <div class="gloss-item">
+          <div class="gloss-term">Shopify Plus</div>
+          <div class="gloss-type">Plan superior · referencia estratégica</div>
+          <div class="gloss-def">El plan enterprise de Shopify, desde ~$2,300 USD/mes. Incluye tasa de procesamiento 0.2% (vs 2.4% del Advanced), Scripts de checkout personalizados, múltiples tiendas en un panel y API expandida. Relevante para Velez Artisan si el GMV mensual supera ~USD 800K, punto en que el ahorro en fees (2.2pp) amortiza la diferencia del plan. Con GMV actual (~USD 20–35K/mes) el Advanced es el plan correcto.</div>
+          <div class="gloss-example">Umbral de upgrade a Plus: GMV &gt; USD 800K/mes. Nivel actual: USD 20–48K/mes. No aplica en el corto plazo.</div>
+        </div>
+
+      </div>
+    </div>
+
+    <div>
+      <div class="section-heading">Payouts — liquidaciones de Shopify Payments</div>
+      <div class="gloss-grid">
+
+        <div class="gloss-item">
+          <div class="gloss-term">Payout</div>
+          <div class="gloss-type">Liquidación bancaria</div>
+          <div class="gloss-def">Transferencia de Shopify a la cuenta bancaria registrada del merchant con el saldo acumulado de ventas menos fees, refunds y ajustes. Shopify no liquida en tiempo real: agrupa transacciones y las envía típicamente cada 1–3 días hábiles. Cada payout tiene un Bank Reference único que permite rastrear el depósito en el extracto bancario.</div>
+          <div class="gloss-example">263 payouts procesados entre Oct 2025 y Jun 2026. Algunos días tienen 2 payouts (batches de diferentes redes de tarjetas o gateways).</div>
+        </div>
+
+        <div class="gloss-item">
+          <div class="gloss-term">Charges</div>
+          <div class="gloss-type">Componente de payout · GMV bruto procesado</div>
+          <div class="gloss-def">Suma total de los cargos a clientes incluidos en ese payout: el precio de venta de los productos más el costo de envío cobrado al cliente. Es el equivalente al GMV bruto para ese batch de transacciones. No incluye impuestos marketplace (que van en columna separada) ni descuentos de la plataforma.</div>
+          <div class="gloss-example">Payout del 2025-12-03: Charges = $7,934 → el mayor batch individual del período.</div>
+        </div>
+
+        <div class="gloss-item">
+          <div class="gloss-term">Refunds</div>
+          <div class="gloss-type">Componente de payout · valor negativo</div>
+          <div class="gloss-def">Devoluciones procesadas en el período del payout. Shopify descuenta el valor del reembolso al cliente del siguiente payout disponible. Si los refunds superan los charges del batch, el payout resulta negativo (Shopify debita de la cuenta bancaria o descuenta del siguiente período). La tasa de reembolso saludable para ecommerce de moda es menor al 5%; Velez Artisan superó el 19% en Feb 2026.</div>
+          <div class="gloss-example">Payout negativo de 2026-02-02: Charges $83 − Refunds $934 = −$984. Shopify descontó el saldo del siguiente payout.</div>
+        </div>
+
+        <div class="gloss-item">
+          <div class="gloss-term">Adjustments</div>
+          <div class="gloss-type">Componente de payout · positivo o negativo</div>
+          <div class="gloss-def">Correcciones aplicadas por Shopify al payout por razones distintas a ventas normales o reembolsos: chargebacks ganados (positivos), chargebacks perdidos (negativos), correcciones de fee, créditos por errores de procesamiento o ajustes por disputas resueltas. Los adjustments grandes positivos de Dic 2025 (+$6,643 en el mes) probablemente corresponden a chargebacks de Black Friday resueltos a favor de Velez Artisan.</div>
+          <div class="gloss-example">Dic 2025: +$6,643 en adjustments totales en el mes. Ene 2026: +$554. Estos montos no son ventas nuevas — son correcciones de períodos anteriores.</div>
+        </div>
+
+        <div class="gloss-item">
+          <div class="gloss-term">Marketplace Sales Tax</div>
+          <div class="gloss-type">Impuesto remitido por Shopify</div>
+          <div class="gloss-def">En estados de EE.UU. con Marketplace Facilitator laws (como California, Nueva York, Texas), Shopify recauda y remite el impuesto sobre las ventas directamente al estado en nombre del merchant. Este monto aparece como negativo en el payout porque Shopify lo retiene antes de liquidar. No es un costo para Velez Artisan — es el impuesto del cliente que Shopify gestiona automáticamente.</div>
+          <div class="gloss-example">May 2026: −$81.28 retenidos como sales tax. Junio 2026 (parcial): −$89.23. No impacta la rentabilidad, es un paso a través.</div>
+        </div>
+
+        <div class="gloss-item">
+          <div class="gloss-term">Fees</div>
+          <div class="gloss-type">Comisión de procesamiento Shopify</div>
+          <div class="gloss-def">Costo de procesamiento de pago descontado en cada payout. Para el plan Advanced con Shopify Payments, la tasa estándar es 2.4% sobre transacciones online con tarjeta doméstica. La tasa efectiva observada en Velez Artisan (~3.31% promedio) es superior, indicando presencia de transacciones con condiciones diferentes: tarjetas internacionales, gateway externo, o pedidos ingresados manualmente (MOTO).</div>
+          <div class="gloss-example">Total fees Oct 2025–Jun 2026: USD 7,000 (3.31% sobre USD 211K de charges). Ahorro potencial si se normaliza a 2.4%: ~USD 1,900.</div>
+        </div>
+
+        <div class="gloss-item">
+          <div class="gloss-term">Chargeback</div>
+          <div class="gloss-type">Disputa bancaria</div>
+          <div class="gloss-def">Cuando un cliente disputa un cargo directamente con su banco (en lugar de solicitar reembolso al merchant), el banco revierte el pago y Shopify descuenta el monto del siguiente payout más una tarifa administrativa (~$15 USD por chargeback en plan Advanced). Si el merchant disputa y gana, el monto se devuelve como adjustment positivo. Los adjustments positivos grandes de Nov–Dic 2025 sugieren chargebacks de Black Friday ganados por Velez Artisan.</div>
+          <div class="gloss-example">Adjustments positivos Dic 2025: +$8,103. Probable resolución favorable de múltiples chargebacks de temporada.</div>
+        </div>
+
+        <div class="gloss-item">
+          <div class="gloss-term">Bank Reference</div>
+          <div class="gloss-type">Identificador de transferencia bancaria</div>
+          <div class="gloss-def">Número de referencia único asignado a cada transferencia ACH desde Shopify a la cuenta bancaria del merchant. Permite cruzar cada payout del reporte con el depósito correspondiente en el extracto bancario. Los payouts sin bank reference (4 casos en el período) pueden indicar payouts pendientes de procesamiento, rechazos bancarios, o correcciones internas sin transferencia real.</div>
+          <div class="gloss-example">4 payouts sin bank reference en el período: 2025-12-31, 2026-04-20, 2026-04-07, 2026-05-12. Revisar si corresponden a depósitos reales en cuenta.</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ PAGE: SHOPIFY ══ -->
+  <div id="page-shopify" class="page">
+    <div class="section-heading">Shopify — Velez Artisan USA · Sep 2025 – May 2026</div>
+
+    <!-- KPIs -->
+    <div class="kpi-grid" style="grid-template-columns:repeat(4,1fr);margin-bottom:24px">
+      <div class="kpi-card c-green">
+        <div class="kpi-label">Gasto total período</div>
+        <div class="kpi-value" style="color:var(--green)">USD 4,036</div>
+        <div class="kpi-sub">9 meses · Sep 25 – May 26</div>
+        <div class="kpi-delta" style="color:var(--green)">Serie completa</div>
+      </div>
+      <div class="kpi-card c-accent">
+        <div class="kpi-label">Plan base mensual</div>
+        <div class="kpi-value" style="color:var(--accent)">USD 399</div>
+        <div class="kpi-sub">Shopify Advanced · fijo</div>
+        <div class="kpi-delta" style="color:var(--green)">Sin variación en el período</div>
+      </div>
+      <div class="kpi-card c-yellow">
+        <div class="kpi-label">Apps activas actualmente</div>
+        <div class="kpi-value" style="color:var(--yellow)">USD 79.99</div>
+        <div class="kpi-sub">Matrixify + Feedyio Pro</div>
+        <div class="kpi-delta" style="color:var(--yellow)">+20% sobre el plan base</div>
+      </div>
+      <div class="kpi-card c-purple">
+        <div class="kpi-label">Emails enviados (gratis)</div>
+        <div class="kpi-value" style="color:var(--purple)">2,977+</div>
+        <div class="kpi-sub">Solo en May 2026</div>
+        <div class="kpi-delta" style="color:var(--green)">Tier gratuito activo</div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:16px">
+      <!-- Billing chart -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Facturación mensual Shopify</div>
+          <div class="card-meta">USD · cuenta velezartisanusa</div>
+        </div>
+        <div class="bar-chart" style="gap:7px">
+          <!-- Sep 25 -->
+          <div class="bar-group-label" style="border-top:none;margin-top:0;padding-top:0">2025 — Sep a Dic</div>
+          <div class="bar-row">
+            <div class="bar-label">Sep 25</div>
+            <div class="bar-track">
+              <div class="bar-fill" style="width:82.7%;background:#a78bfa">
+                <span class="bar-inner-val" style="color:rgba(0,0,0,0.75)">$399.00</span>
+              </div>
+            </div>
+            <div style="width:5px"></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label">Oct 25</div>
+            <div class="bar-track">
+              <div class="bar-fill" style="width:82.7%;background:#a78bfa">
+                <span class="bar-inner-val" style="color:rgba(0,0,0,0.75)">$399.00</span>
+              </div>
+            </div>
+            <div style="width:5px"></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label">Nov 25</div>
+            <div class="bar-track">
+              <div class="bar-fill" style="width:93.0%;background:#fb923c">
+                <span class="bar-inner-val" style="color:rgba(0,0,0,0.75)">$449.00</span>
+              </div>
+            </div>
+            <div class="bar-note-dot" title="Primera vez: Matrixify $50 aparece en factura" style="cursor:help"></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label">Dic 25</div>
+            <div class="bar-track">
+              <div class="bar-fill" style="width:97.1%;background:#fb923c">
+                <span class="bar-inner-val" style="color:rgba(0,0,0,0.75)">$468.99</span>
+              </div>
+            </div>
+            <div class="bar-note-dot" title="Feedyio Advanced $19.99 aparece por primera vez" style="cursor:help"></div>
+          </div>
+          <!-- 2026 -->
+          <div class="bar-group-label">2026 — Ene a May</div>
+          <div class="bar-row">
+            <div class="bar-label">Ene 26</div>
+            <div class="bar-track">
+              <div class="bar-fill" style="width:100%;background:#f87171">
+                <span class="bar-inner-val" style="color:rgba(0,0,0,0.75)">$483.65 ⬆ máx</span>
+              </div>
+            </div>
+            <div class="bar-note-dot" title="Pico: Feedyio Advanced $19.99 + Feedyio Pro $29.99 simultáneos. Crédito -$15.33 aplicado." style="cursor:help"></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label">Feb 26</div>
+            <div class="bar-track">
+              <div class="bar-fill" style="width:99.0%;background:#22d3ee">
+                <span class="bar-inner-val" style="color:rgba(0,0,0,0.75)">$478.99</span>
+              </div>
+            </div>
+            <div style="width:5px"></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label">Mar 26</div>
+            <div class="bar-track">
+              <div class="bar-fill" style="width:99.0%;background:#22d3ee">
+                <span class="bar-inner-val" style="color:rgba(0,0,0,0.75)">$478.99</span>
+              </div>
+            </div>
+            <div style="width:5px"></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label">Abr 26</div>
+            <div class="bar-track">
+              <div class="bar-fill" style="width:99.0%;background:#22d3ee">
+                <span class="bar-inner-val" style="color:rgba(0,0,0,0.75)">$478.99</span>
+              </div>
+            </div>
+            <div style="width:5px"></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label">May 26</div>
+            <div class="bar-track">
+              <div class="bar-fill" style="width:99.0%;background:#22d3ee">
+                <span class="bar-inner-val" style="color:rgba(0,0,0,0.75)">$478.99</span>
+              </div>
+            </div>
+            <div style="width:5px"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- App stack detail -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Stack de apps — evolución histórica</div>
+          <div class="card-meta">USD/mes por herramienta</div>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>App</th>
+              <th>Sep–Oct 25</th>
+              <th>Nov 25</th>
+              <th>Dic 25</th>
+              <th>Ene 26</th>
+              <th>Feb–May 26</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Shopify Advanced</strong><br><span style="font-size:10px;color:var(--text3)">Plan base</span></td>
+              <td class="td-mono td-center" style="color:var(--accent)">$399</td>
+              <td class="td-mono td-center" style="color:var(--accent)">$399</td>
+              <td class="td-mono td-center" style="color:var(--accent)">$399</td>
+              <td class="td-mono td-center" style="color:var(--accent)">$399</td>
+              <td class="td-mono td-center" style="color:var(--accent)">$399</td>
+            </tr>
+            <tr>
+              <td><strong>Matrixify Big</strong><br><span style="font-size:10px;color:var(--text3)">Import/export masivo</span></td>
+              <td class="td-mono td-center" style="color:var(--text3)">—</td>
+              <td class="td-mono td-center" style="color:var(--yellow)">$50</td>
+              <td class="td-mono td-center" style="color:var(--yellow)">$50</td>
+              <td class="td-mono td-center" style="color:var(--yellow)">$50</td>
+              <td class="td-mono td-center" style="color:var(--yellow)">$50</td>
+            </tr>
+            <tr>
+              <td><strong>Feedyio Advanced</strong><br><span style="font-size:10px;color:var(--text3)">Product feeds</span></td>
+              <td class="td-mono td-center" style="color:var(--text3)">—</td>
+              <td class="td-mono td-center" style="color:var(--text3)">—</td>
+              <td class="td-mono td-center" style="color:var(--yellow)">$19.99</td>
+              <td class="td-mono td-center" style="color:var(--yellow)">$19.99</td>
+              <td class="td-mono td-center" style="color:var(--text3)">—</td>
+            </tr>
+            <tr>
+              <td><strong>Feedyio Pro</strong><br><span style="font-size:10px;color:var(--text3)">Product feeds (tier sup.)</span></td>
+              <td class="td-mono td-center" style="color:var(--text3)">—</td>
+              <td class="td-mono td-center" style="color:var(--text3)">—</td>
+              <td class="td-mono td-center" style="color:var(--text3)">—</td>
+              <td class="td-mono td-center" style="color:var(--yellow)">$29.99</td>
+              <td class="td-mono td-center" style="color:var(--yellow)">$29.99</td>
+            </tr>
+            <tr>
+              <td><strong>Crédito app</strong></td>
+              <td class="td-mono td-center" style="color:var(--text3)">—</td>
+              <td class="td-mono td-center" style="color:var(--text3)">—</td>
+              <td class="td-mono td-center" style="color:var(--text3)">—</td>
+              <td class="td-mono td-center" style="color:var(--green)">−$15.33</td>
+              <td class="td-mono td-center" style="color:var(--text3)">—</td>
+            </tr>
+            <tr style="border-top:1px solid var(--border2);background:rgba(255,255,255,0.02)">
+              <td><strong>TOTAL</strong></td>
+              <td class="td-mono td-center"><strong>$399</strong></td>
+              <td class="td-mono td-center"><strong>$449</strong></td>
+              <td class="td-mono td-center"><strong>$468.99</strong></td>
+              <td class="td-mono td-center" style="color:var(--red)"><strong>$483.65</strong></td>
+              <td class="td-mono td-center" style="color:var(--accent)"><strong>$478.99</strong></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div style="margin-top:16px">
+          <div style="font-size:10px;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;color:var(--text3);margin-bottom:8px">Emails enviados en plan gratuito</div>
+          <table>
+            <thead><tr><th>Mes</th><th>Flujos activos</th><th class="td-right">Emails enviados</th></tr></thead>
+            <tbody>
+              <tr><td class="td-mono">Nov 2025</td><td>Welcome discount 20%</td><td class="td-mono td-right">167</td></tr>
+              <tr><td class="td-mono">Mar 2026</td><td>Welcome discount 15%</td><td class="td-mono td-right">238</td></tr>
+              <tr><td class="td-mono">Abr 2026</td><td>4 flujos activos</td><td class="td-mono td-right">281</td></tr>
+              <tr><td class="td-mono">May 2026</td><td>6 flujos activos</td><td class="td-mono td-right" style="color:var(--green)">2,977</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Alerts + Context -->
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header"><div class="card-title">Alertas y observaciones</div></div>
+
+        <div class="alert warn" style="margin-bottom:12px">
+          <div class="alert-title" style="color:var(--yellow)">🟡 Feedyio: upgrade sin documentar entre Dic 25 y Feb 26</div>
+          <div class="alert-body">
+            En <strong>Dic 2025</strong> aparece Feedyio Advanced ($19.99). En <strong>Ene 2026</strong> coexisten Advanced ($19.99) y Pro ($29.99) simultáneamente — ciclos solapados por el upgrade. Desde <strong>Feb 2026</strong> solo queda Pro ($29.99). Costo del overlap: $19.99 puntual en enero.<br><br>
+            <strong>Pregunta para el equipo:</strong> ¿El upgrade a Pro fue planeado o reactivo? ¿Se identificó una limitación en Advanced que lo justificó?
+          </div>
+        </div>
+
+        <div class="alert warn" style="margin-bottom:12px">
+          <div class="alert-title" style="color:var(--yellow)">🟡 Cambio de titular de cuenta — riesgo de gobernanza</div>
+          <div class="alert-body">
+            La cuenta cambió de titular 3 veces en el período:<br>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:11px">Sep–Oct 2025</span>: Cristina Vélez Restrepo (Visa 8270)<br>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:11px">Nov 2025</span>: "Cuenta Soporte" (Visa 8270)<br>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:11px">Dic 2025+</span>: jhon rozo (Visa 0055 — tarjeta diferente)<br><br>
+            El cambio de tarjeta de pago implica que hay una tarjeta personal o corporativa distinta asociada. Confirmar que la Visa 0055 es una tarjeta corporativa registrada en contabilidad.
+          </div>
+        </div>
+
+        <div class="alert info">
+          <div class="alert-title">ℹ️ Matrixify — validar frecuencia de uso real</div>
+          <div class="alert-body">
+            Matrixify Big ($50/mes) es una herramienta de importación/exportación masiva de productos, inventario y clientes en Shopify. Es útil para cargas puntuales de catálogo pero no necesariamente para uso continuo. Si se usa solo para migraciones o cargas periódicas, puede evaluarse desactivar entre ciclos y reactivar según necesidad (billing por ciclo de 30 días).
+          </div>
+        </div>
+      </div>
+
+      <!-- Comparative context -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Contexto estratégico — Shopify vs VTEX</div>
+        </div>
+
+        <div style="margin-bottom:14px;font-size:12px;color:var(--text2)">
+          Velez Artisan USA opera en Shopify de forma independiente a VTEX. Ambas plataformas corren en paralelo con audiencias, canales y equipos distintos.
+        </div>
+
+        <table style="margin-bottom:16px">
+          <thead>
+            <tr><th>Dimensión</th><th>VTEX (global)</th><th>Shopify (USA)</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Costo mensual base</td>
+              <td class="td-mono">COP ~120M</td>
+              <td class="td-mono" style="color:var(--accent)">USD ~479</td>
+            </tr>
+            <tr>
+              <td>Modelo de cobro</td>
+              <td>Take rate sobre GMV</td>
+              <td>Plan fijo + apps</td>
+            </tr>
+            <tr>
+              <td>Países cubiertos</td>
+              <td>CO, PE, CL, GT, PA, US</td>
+              <td>USA (velezartisanusa)</td>
+            </tr>
+            <tr>
+              <td>GMV visible en factura</td>
+              <td class="td-mono" style="color:var(--accent)">Sí — detallado</td>
+              <td class="td-mono" style="color:var(--yellow)">No — no reporta GMV</td>
+            </tr>
+            <tr>
+              <td>Automatización email</td>
+              <td>No incluida</td>
+              <td style="color:var(--green)">Gratis (Shopify Email)</td>
+            </tr>
+            <tr>
+              <td>Take rate sobre ventas USA</td>
+              <td class="td-mono">0.8% (en VTEX)</td>
+              <td class="td-mono" style="color:var(--green)">0% adicional</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div style="padding:12px;background:rgba(250,204,21,0.06);border-radius:6px;border:1px solid rgba(250,204,21,0.15)">
+          <div style="font-size:11px;font-weight:600;color:var(--yellow);margin-bottom:4px">Observación crítica</div>
+          <div style="font-size:12px;color:var(--text3);line-height:1.5">
+            VTEX factura GMV de <strong style="color:var(--text)">velezartisanusa</strong> con take rate B2C 0.8% (Mayo 2026: USD 9,095 → take rate ~$73). Pero la cuenta existe tanto en VTEX como en Shopify. Si las ventas USA corren por Shopify y los productos también se publican en VTEX, hay riesgo de doble infraestructura activa para el mismo mercado. Requiere clarificación de arquitectura.
+          </div>
+        </div>
+
+        <div style="margin-top:12px;padding:12px;background:rgba(34,211,238,0.06);border-radius:6px;border:1px solid rgba(34,211,238,0.15)">
+          <div style="font-size:11px;font-weight:600;color:var(--accent);margin-bottom:4px">Punto positivo</div>
+          <div style="font-size:12px;color:var(--text3);line-height:1.5">
+            Shopify Advanced no cobra take rate adicional sobre ventas (0% comisión de plataforma en planes Advanced/Plus). Combinado con el plan fijo de $399/mes, Shopify puede ser más económico que VTEX para la operación USA si el GMV es bajo-medio (umbral de indiferencia ≈ USD 48,875/mes de GMV, donde 0.8% VTEX = $391 ≈ plan Shopify).
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ PAGE: PAYOUTS ══ -->
+  <div id="page-payouts" class="page">
+    <div class="section-heading">Shopify Payouts — Velez Artisan USA · Oct 2025 – Jun 2026</div>
+
+    <!-- KPIs -->
+    <div class="kpi-grid" style="grid-template-columns:repeat(5,1fr);margin-bottom:24px">
+      <div class="kpi-card c-accent">
+        <div class="kpi-label">GMV total (Charges)</div>
+        <div class="kpi-value" style="color:var(--accent)">USD 211K</div>
+        <div class="kpi-sub">263 payouts · 9 meses</div>
+        <div class="kpi-delta" style="color:var(--text3)">Jun 2026 incompleto</div>
+      </div>
+      <div class="kpi-card c-green">
+        <div class="kpi-label">Net recibido</div>
+        <div class="kpi-value" style="color:var(--green)">USD 195K</div>
+        <div class="kpi-sub">Después de fees y refunds</div>
+        <div class="kpi-delta" style="color:var(--green)">92.4% del GMV bruto</div>
+      </div>
+      <div class="kpi-card c-yellow">
+        <div class="kpi-label">Fee rate promedio</div>
+        <div class="kpi-value" style="color:var(--yellow)">3.31%</div>
+        <div class="kpi-sub">USD 7,000 en fees totales</div>
+        <div class="kpi-delta" style="color:var(--yellow)">⚠ Sobre lo esperado (2.4%)</div>
+      </div>
+      <div class="kpi-card c-red">
+        <div class="kpi-label">Tasa de reembolso</div>
+        <div class="kpi-value" style="color:var(--red)">8.0%</div>
+        <div class="kpi-sub">USD 16,995 en refunds</div>
+        <div class="kpi-delta" style="color:var(--red)">Dic–Feb pico: 12–20%</div>
+      </div>
+      <div class="kpi-card c-accent">
+        <div class="kpi-label">Mejor mes</div>
+        <div class="kpi-value" style="color:var(--accent)">USD 48.5K</div>
+        <div class="kpi-sub">Diciembre 2025</div>
+        <div class="kpi-delta" style="color:var(--green)">Black Friday / Holiday</div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:16px">
+      <!-- Monthly GMV chart -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">GMV mensual (Charges) vs Net payout</div>
+          <div class="card-meta">USD · Shopify Payments</div>
+        </div>
+        <div class="bar-chart" style="gap:8px">
+          <div style="font-size:10px;color:var(--text3);margin-bottom:8px;display:flex;gap:16px">
+            <span style="display:flex;align-items:center;gap:5px"><span style="display:inline-block;width:10px;height:10px;background:#22d3ee;border-radius:2px"></span>Charges (GMV bruto)</span>
+            <span style="display:flex;align-items:center;gap:5px"><span style="display:inline-block;width:10px;height:10px;background:#4ade80;border-radius:2px"></span>Net payout</span>
+          </div>
+          <!-- Each month: two stacked bars -->
+          <div id="payout-monthly-chart"></div>
+        </div>
+      </div>
+
+      <!-- Refund rate chart -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Tasa de reembolso mensual</div>
+          <div class="card-meta">% sobre Charges · umbral saludable &lt; 5%</div>
+        </div>
+        <div class="bar-chart" style="gap:7px" id="refund-rate-chart"></div>
+        <div style="margin-top:12px;padding:10px 12px;background:rgba(248,113,113,0.06);border-radius:6px;border:1px solid rgba(248,113,113,0.2);font-size:11px;color:var(--text3)">
+          <strong style="color:var(--red)">Patrón crítico Dic 25 – Feb 26:</strong> Tasa de reembolso de 12.6% → 17.5% → 19.9%. Coincide con el pico de ventas de Black Friday/Holiday. Sugiere compras impulsivas de temporada con alto retorno post-entrega, o problemas de expectativa de producto en el mercado USA.
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:16px">
+      <!-- Fee rate analysis -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Análisis de fee rate — ¿por qué 3.31% y no 2.4%?</div>
+        </div>
+        <div style="margin-bottom:14px;font-size:12px;color:var(--text2);line-height:1.6">
+          Shopify Advanced ofrece <strong style="color:var(--accent)">2.4% + $0.00</strong> para transacciones con Shopify Payments (tarjeta). La diferencia hasta ~3.3% observada indica que una parte del volumen pasa por gateways externos o tiene condiciones distintas.
+        </div>
+        <table>
+          <thead><tr><th>Escenario de fee</th><th class="td-right">Rate</th><th>Causa probable</th></tr></thead>
+          <tbody>
+            <tr><td>Shopify Payments — tarjeta online</td><td class="td-mono td-right" style="color:var(--green)">2.4%</td><td>Tasa base del plan Advanced</td></tr>
+            <tr><td>Shopify Payments — tarjeta manual</td><td class="td-mono td-right" style="color:var(--yellow)">~3.4%</td><td>MOTO / pedidos telefónicos</td></tr>
+            <tr><td>Gateway externo (PayPal, etc.)</td><td class="td-mono td-right" style="color:var(--red)">2.4% + 0.5%</td><td>Cargo adicional por gateway ext.</td></tr>
+            <tr><td>Transacciones internacionales</td><td class="td-mono td-right" style="color:var(--yellow)">+1.5%</td><td>Tarjetas no-USA en plan Advanced</td></tr>
+          </tbody>
+        </table>
+        <div style="margin-top:12px;padding:10px 12px;background:rgba(250,204,21,0.06);border-radius:6px;border:1px solid rgba(250,204,21,0.15);font-size:11px;color:var(--text3)">
+          <strong style="color:var(--yellow)">Acción recomendada:</strong> Revisar en Shopify Admin → Pagos → cuánto volumen usa Shopify Payments vs gateway externo. Si hay &gt;20% en gateway externo, la migración a Shopify Payments puro ahorraría ~0.5% sobre ese volumen.
+        </div>
+      </div>
+
+      <!-- Adjustments analysis -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Adjustments — componente irregular</div>
+          <div class="card-meta">USD 1,459 neto en el período</div>
+        </div>
+        <div style="margin-bottom:12px;font-size:12px;color:var(--text2)">
+          Los Adjustments en payouts Shopify corresponden a: disputas ganadas, chargebacks resueltos a favor, correcciones de fee, o créditos por errores de procesamiento. El volumen elevado en Nov–Dic 2025 (+USD 6,800 en adjustments positivos) merece revisión.
+        </div>
+        <table>
+          <thead><tr><th>Mes</th><th class="td-right">Adj. total</th><th class="td-right">Adj. positivos</th><th class="td-right">Adj. negativos</th></tr></thead>
+          <tbody>
+            <tr><td class="td-mono">Oct 2025</td><td class="td-mono td-right">+$25.60</td><td class="td-mono td-right" style="color:var(--green)">+$25.60</td><td class="td-mono td-right">—</td></tr>
+            <tr><td class="td-mono">Nov 2025</td><td class="td-mono td-right" style="color:var(--green)">+$1,073</td><td class="td-mono td-right" style="color:var(--green)">+$1,073</td><td class="td-mono td-right">—</td></tr>
+            <tr><td class="td-mono">Dic 2025</td><td class="td-mono td-right" style="color:var(--green)">+$6,643</td><td class="td-mono td-right" style="color:var(--green)">+$8,103</td><td class="td-mono td-right" style="color:var(--red)">−$1,460</td></tr>
+            <tr><td class="td-mono">Ene 2026</td><td class="td-mono td-right" style="color:var(--green)">+$554</td><td class="td-mono td-right" style="color:var(--green)">+$554</td><td class="td-mono td-right" style="color:var(--red)">—</td></tr>
+            <tr><td class="td-mono">Feb 2026</td><td class="td-mono td-right" style="color:var(--red)">−$50</td><td class="td-mono td-right" style="color:var(--green)">+$203</td><td class="td-mono td-right" style="color:var(--red)">−$253</td></tr>
+            <tr><td class="td-mono">Mar 2026</td><td class="td-mono td-right" style="color:var(--red)">−$343</td><td class="td-mono td-right" style="color:var(--green)">+$15</td><td class="td-mono td-right" style="color:var(--red)">−$358</td></tr>
+            <tr><td class="td-mono">Abr 2026</td><td class="td-mono td-right" style="color:var(--red)">−$185</td><td class="td-mono td-right">—</td><td class="td-mono td-right" style="color:var(--red)">−$185</td></tr>
+            <tr><td class="td-mono">May 2026</td><td class="td-mono td-right" style="color:var(--red)">−$184</td><td class="td-mono td-right" style="color:var(--green)">+$244</td><td class="td-mono td-right" style="color:var(--red)">−$428</td></tr>
+            <tr><td class="td-mono">Jun 2026*</td><td class="td-mono td-right" style="color:var(--green)">+$1,116</td><td class="td-mono td-right" style="color:var(--green)">+$1,250</td><td class="td-mono td-right" style="color:var(--red)">−$134</td></tr>
+          </tbody>
+        </table>
+        <div style="margin-top:8px;font-size:11px;color:var(--text3)">Los adjustments grandes de Dic 2025 (+$6,643) son probablemente chargebacks ganados de Black Friday o correcciones de pago del marketplace.</div>
+      </div>
+    </div>
+
+    <!-- Payouts negativos + grandes + alertas -->
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Payouts negativos — 6 instancias</div>
+          <div class="card-meta">Solo refunds sin ventas</div>
+        </div>
+        <table>
+          <thead><tr><th>Fecha</th><th class="td-right">Refund</th><th class="td-right">Net</th></tr></thead>
+          <tbody>
+            <tr><td class="td-mono">2025-10-18</td><td class="td-mono td-right" style="color:var(--red)">−$101.65</td><td class="td-mono td-right" style="color:var(--red)">−$101.65</td></tr>
+            <tr><td class="td-mono">2025-12-24</td><td class="td-mono td-right" style="color:var(--red)">−$200.00</td><td class="td-mono td-right" style="color:var(--red)">−$200.00</td></tr>
+            <tr><td class="td-mono">2026-02-02</td><td class="td-mono td-right" style="color:var(--red)">−$934.54</td><td class="td-mono td-right" style="color:var(--red)">−$983.92</td></tr>
+            <tr><td class="td-mono">2026-02-15</td><td class="td-mono td-right" style="color:var(--red)">−$123.05</td><td class="td-mono td-right" style="color:var(--red)">−$123.05</td></tr>
+            <tr><td class="td-mono">2026-04-22</td><td class="td-mono td-right" style="color:var(--red)">−$360.00</td><td class="td-mono td-right" style="color:var(--red)">−$360.00</td></tr>
+            <tr><td class="td-mono">2026-06-13</td><td class="td-mono td-right" style="color:var(--red)">−$210.00</td><td class="td-mono td-right" style="color:var(--red)">−$210.00</td></tr>
+          </tbody>
+        </table>
+        <div style="margin-top:10px;font-size:11px;color:var(--text3)">
+          El payout de Feb 2 (−$983.92) es el más preocupante: $83 en cargos pero $934 en refunds. Indica un reembolso de compra anterior grande procesado ese día. Revisar si es una devolución legítima o un chargeback no contestado.
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Payouts grandes — batches &gt; $3,000</div>
+          <div class="card-meta">Acumulaciones semanales/quincenales</div>
+        </div>
+        <table>
+          <thead><tr><th>Fecha</th><th class="td-right">Charges</th><th class="td-right">Net</th></tr></thead>
+          <tbody>
+            <tr><td class="td-mono" style="color:var(--green)">2025-12-03</td><td class="td-mono td-right" style="color:var(--green)">$7,934</td><td class="td-mono td-right" style="color:var(--green)">$7,685</td></tr>
+            <tr><td class="td-mono">2025-12-17</td><td class="td-mono td-right">$3,719</td><td class="td-mono td-right">$4,431</td></tr>
+            <tr><td class="td-mono">2025-12-24</td><td class="td-mono td-right">$3,161</td><td class="td-mono td-right">$3,576</td></tr>
+            <tr><td class="td-mono">2025-10-29</td><td class="td-mono td-right">$4,821</td><td class="td-mono td-right">$4,257</td></tr>
+            <tr><td class="td-mono">2025-10-22</td><td class="td-mono td-right">$3,079</td><td class="td-mono td-right">$2,979</td></tr>
+            <tr><td class="td-mono" style="color:var(--accent)">2026-06-23</td><td class="td-mono td-right" style="color:var(--accent)">$4,659</td><td class="td-mono td-right" style="color:var(--accent)">$4,494</td></tr>
+            <tr><td class="td-mono" style="color:var(--accent)">2026-06-16</td><td class="td-mono td-right" style="color:var(--accent)">$4,179</td><td class="td-mono td-right" style="color:var(--accent)">$4,055</td></tr>
+            <tr><td class="td-mono" style="color:var(--accent)">2026-06-09</td><td class="td-mono td-right" style="color:var(--accent)">$4,157</td><td class="td-mono td-right" style="color:var(--accent)">$4,028</td></tr>
+          </tbody>
+        </table>
+        <div style="margin-top:10px;font-size:11px;color:var(--text3)">
+          Junio 2026 muestra 3 payouts grandes consecutivos (sem del 9, 16, 23). Con solo 26 días del mes ya se acumula USD 35.4K en charges — proyección mensual ~USD 43K si continúa el ritmo. Sería el segundo mejor mes después de Diciembre 2025.
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Alertas de negocio</div>
+        </div>
+
+        <div class="alert danger" style="margin-bottom:10px">
+          <div class="alert-title" style="color:var(--red)">🔴 Refund rate Dic 25–Feb 26 (12–20%)</div>
+          <div class="alert-body">Tasa de devolución 3–4x el benchmark saludable (&lt;5%). Período post-Black Friday. Causas posibles: productos no corresponden a descripción, sizing inconsistente, expectativas de gifting no cumplidas. Requiere análisis de motivos de devolución en Shopify Admin.</div>
+        </div>
+
+        <div class="alert warn" style="margin-bottom:10px">
+          <div class="alert-title" style="color:var(--yellow)">🟡 Fee rate 3.31% vs 2.4% esperado</div>
+          <div class="alert-body">La diferencia de ~0.9pp sobre USD 211K de GMV = USD 1,900 en fees adicionales en el período. Revisar split de volumen entre Shopify Payments nativo vs gateway externo. Si &gt;20% es externo, la migración justifica el esfuerzo.</div>
+        </div>
+
+        <div class="alert info">
+          <div class="alert-title">📈 Jun 2026 en camino al segundo mejor mes</div>
+          <div class="alert-body">Con USD 35.4K en charges al 26 Jun (4 días restantes), el mes proyecta ~USD 40–43K. Refleja el crecimiento orgánico del canal USA y valida la inversión en flows de email activados en mayo (2,977 emails enviados).</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Full monthly table -->
+    <div class="card" style="margin-top:16px">
+      <div class="card-header">
+        <div class="card-title">Detalle mensual completo</div>
+        <div class="card-meta">Oct 2025 – Jun 2026 (incompleto) · USD</div>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Mes</th>
+            <th class="td-right">Charges (GMV)</th>
+            <th class="td-right">Refunds</th>
+            <th class="td-right">Refund %</th>
+            <th class="td-right">Adjustments</th>
+            <th class="td-right">Fees</th>
+            <th class="td-right">Fee %</th>
+            <th class="td-right">Net Payout</th>
+            <th class="td-right"># Payouts</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="td-mono">Oct 2025</td>
+            <td class="td-mono td-right">$15,585</td>
+            <td class="td-mono td-right" style="color:var(--yellow)">−$810</td>
+            <td class="td-mono td-right" style="color:var(--yellow)">5.2%</td>
+            <td class="td-mono td-right" style="color:var(--green)">+$26</td>
+            <td class="td-mono td-right">$523</td>
+            <td class="td-mono td-right">3.35%</td>
+            <td class="td-mono td-right" style="color:var(--green)">$14,265</td>
+            <td class="td-mono td-right">21</td>
+          </tr>
+          <tr>
+            <td class="td-mono">Nov 2025</td>
+            <td class="td-mono td-right">$27,881</td>
+            <td class="td-mono td-right" style="color:var(--green)">−$663</td>
+            <td class="td-mono td-right" style="color:var(--green)">2.4%</td>
+            <td class="td-mono td-right" style="color:var(--green)">+$1,073</td>
+            <td class="td-mono td-right">$992</td>
+            <td class="td-mono td-right">3.56%</td>
+            <td class="td-mono td-right" style="color:var(--green)">$27,264</td>
+            <td class="td-mono td-right">31</td>
+          </tr>
+          <tr style="background:rgba(250,204,21,0.03)">
+            <td class="td-mono">Dic 2025 ⭐</td>
+            <td class="td-mono td-right" style="color:var(--accent)">$48,496</td>
+            <td class="td-mono td-right" style="color:var(--red)">−$6,124</td>
+            <td class="td-mono td-right" style="color:var(--red)">12.6% ⚠</td>
+            <td class="td-mono td-right" style="color:var(--green)">+$6,643</td>
+            <td class="td-mono td-right">$1,610</td>
+            <td class="td-mono td-right">3.32%</td>
+            <td class="td-mono td-right" style="color:var(--accent)">$47,348</td>
+            <td class="td-mono td-right">37</td>
+          </tr>
+          <tr style="background:rgba(248,113,113,0.03)">
+            <td class="td-mono">Ene 2026</td>
+            <td class="td-mono td-right">$14,355</td>
+            <td class="td-mono td-right" style="color:var(--red)">−$2,514</td>
+            <td class="td-mono td-right" style="color:var(--red)">17.5% ⚠</td>
+            <td class="td-mono td-right" style="color:var(--green)">+$554</td>
+            <td class="td-mono td-right">$451</td>
+            <td class="td-mono td-right">3.14%</td>
+            <td class="td-mono td-right">$11,856</td>
+            <td class="td-mono td-right">27</td>
+          </tr>
+          <tr style="background:rgba(248,113,113,0.05)">
+            <td class="td-mono">Feb 2026</td>
+            <td class="td-mono td-right">$14,505</td>
+            <td class="td-mono td-right" style="color:var(--red)">−$2,885</td>
+            <td class="td-mono td-right" style="color:var(--red)">19.9% ⚠</td>
+            <td class="td-mono td-right" style="color:var(--red)">−$50</td>
+            <td class="td-mono td-right">$474</td>
+            <td class="td-mono td-right">3.27%</td>
+            <td class="td-mono td-right">$11,085</td>
+            <td class="td-mono td-right">26</td>
+          </tr>
+          <tr>
+            <td class="td-mono">Mar 2026</td>
+            <td class="td-mono td-right">$12,559</td>
+            <td class="td-mono td-right" style="color:var(--green)">−$490</td>
+            <td class="td-mono td-right" style="color:var(--green)">3.9%</td>
+            <td class="td-mono td-right" style="color:var(--red)">−$343</td>
+            <td class="td-mono td-right">$405</td>
+            <td class="td-mono td-right">3.22%</td>
+            <td class="td-mono td-right">$11,306</td>
+            <td class="td-mono td-right">29</td>
+          </tr>
+          <tr>
+            <td class="td-mono">Abr 2026</td>
+            <td class="td-mono td-right">$21,533</td>
+            <td class="td-mono td-right" style="color:var(--yellow)">−$1,647</td>
+            <td class="td-mono td-right" style="color:var(--yellow)">7.6% ⚠</td>
+            <td class="td-mono td-right" style="color:var(--red)">−$185</td>
+            <td class="td-mono td-right">$721</td>
+            <td class="td-mono td-right">3.35%</td>
+            <td class="td-mono td-right">$18,956</td>
+            <td class="td-mono td-right">30</td>
+          </tr>
+          <tr>
+            <td class="td-mono">May 2026</td>
+            <td class="td-mono td-right">$20,961</td>
+            <td class="td-mono td-right" style="color:var(--green)">−$875</td>
+            <td class="td-mono td-right" style="color:var(--green)">4.2%</td>
+            <td class="td-mono td-right" style="color:var(--red)">−$184</td>
+            <td class="td-mono td-right">$671</td>
+            <td class="td-mono td-right">3.20%</td>
+            <td class="td-mono td-right">$19,149</td>
+            <td class="td-mono td-right">30</td>
+          </tr>
+          <tr style="background:rgba(34,211,238,0.04)">
+            <td class="td-mono">Jun 2026*</td>
+            <td class="td-mono td-right" style="color:var(--accent)">$35,407</td>
+            <td class="td-mono td-right" style="color:var(--green)">−$987</td>
+            <td class="td-mono td-right" style="color:var(--green)">2.8%</td>
+            <td class="td-mono td-right" style="color:var(--green)">+$1,116</td>
+            <td class="td-mono td-right">$1,153</td>
+            <td class="td-mono td-right">3.26%</td>
+            <td class="td-mono td-right" style="color:var(--accent)">$34,293</td>
+            <td class="td-mono td-right">32</td>
+          </tr>
+          <tr style="border-top:1px solid var(--border2);background:rgba(255,255,255,0.02)">
+            <td><strong>TOTAL</strong></td>
+            <td class="td-mono td-right"><strong>$211,282</strong></td>
+            <td class="td-mono td-right" style="color:var(--red)"><strong>−$16,996</strong></td>
+            <td class="td-mono td-right" style="color:var(--yellow)"><strong>8.0%</strong></td>
+            <td class="td-mono td-right"><strong>+$8,534</strong></td>
+            <td class="td-mono td-right"><strong>$7,000</strong></td>
+            <td class="td-mono td-right"><strong>3.31%</strong></td>
+            <td class="td-mono td-right" style="color:var(--green)"><strong>$195,524</strong></td>
+            <td class="td-mono td-right">263</td>
+          </tr>
+        </tbody>
+      </table>
+      <div style="margin-top:8px;font-size:11px;color:var(--text3)">* Jun 2026 incompleto al 26/06 · 1 payout en status in_transit (USD 748.76) incluido en totales</div>
+    </div>
+  </div>
+
+</div><!-- /.main -->
+</div><!-- /.shell -->
+
+<div id="tooltip"></div>
+
+<script>
+// ── Navigation ──
+const pages = { overview:'Resumen ejecutivo', trends:'Tendencias GMV', costs:'Estructura de costos', countries:'Por país', alerts:'Alertas activas', roadmap:'Plan de acción', timeline:'Eventos contractuales', glossary:'Glosario VTEX', shopify:'Shopify — Velez Artisan USA', payouts:'Shopify Payouts — Análisis de Cobros' };
+
+function navigate(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n => { if(n.getAttribute('onclick').includes("'"+id+"'")) n.classList.add('active'); });
+  document.getElementById('topbar-title').textContent = pages[id];
+}
+
+// ── Data ──
+const billing = [
+  { m:'Ene 25', v:94492621,  y:'2025', note:'Tarifa fija USD 1,500 incluida' },
+  { m:'Feb 25', v:100642226, y:'2025', note:'Tarifa fija USD 1,500 incluida' },
+  { m:'Mar 25', v:106878480, y:'2025', note:'Tarifa fija USD 1,500 incluida' },
+  { m:'Abr 25', v:90916459,  y:'2025', note:'Tarifa fija USD 1,500 incluida' },
+  { m:'May 25', v:116605749, y:'2025', note:'Tarifa fija USD 1,500 incluida' },
+  { m:'Jun 25', v:107595193, y:'2025', note:'Tarifa fija USD 1,500 incluida' },
+  { m:'Jul 25', v:159642743, y:'2025', note:'⚡ Pico GMV julio · Tarifa fija USD 1,500' },
+  { m:'Ago 25', v:120646215, y:'2025', note:'Tarifa fija USD 1,500 incluida' },
+  { m:'Sep 25', v:111280043, y:'2025', note:'Tarifa fija USD 1,500 incluida' },
+  { m:'Oct 25', v:135995978, y:'2025', note:'Tarifa fija USD 1,500 incluida' },
+  { m:'Nov 25', v:187146438, y:'2025', note:'⚡ Black Friday · Retro 2022>2024 USD 1,500' },
+  { m:'Dic 25', v:210749185, y:'2025', note:'⚡ Navidad · Retros + inactivas USD 4,275' },
+  { m:'Ene 26', v:122234050, y:'2026', note:'Retro 2022>2024 USD 1,500 (por validar)' },
+  { m:'Feb 26', v:115897932, y:'2026', note:'Retro 2022>2024 USD 1,500 (por validar)' },
+  { m:'Mar 26', v:119250480, y:'2026', note:'' },
+  { m:'Abr 26', v:120232389, y:'2026', note:'' },
+  { m:'May 26', v:136944031, y:'2026', note:'Master Data Chile exonerado (1er ciclo)' },
+];
+
+const gmvB2C = [
+  { m:'Ene 25', v:5075499431  }, { m:'Feb 25', v:5956959515  }, { m:'Mar 25', v:6423480979  },
+  { m:'Abr 25', v:5016100424  }, { m:'May 25', v:7269566604  }, { m:'Jun 25', v:6435708015  },
+  { m:'Jul 25', v:11015150685 }, { m:'Ago 25', v:7559724173  }, { m:'Sep 25', v:7064350919  },
+  { m:'Oct 25', v:9550577754  }, { m:'Nov 25', v:14018674831 }, { m:'Dic 25', v:14152777594 },
+  { m:'Ene 26', v:9120000000  }, { m:'Feb 26', v:8003645903  }, { m:'Mar 26', v:8338689473  },
+  { m:'Abr 26', v:8338689473  }, { m:'May 26', v:9665567378  },
+];
+
+const gmvMkt = [
+  { m:'Ene 25', v:542049564   }, { m:'Feb 25', v:621725549   }, { m:'Mar 25', v:876736909   },
+  { m:'Abr 25', v:713649653   }, { m:'May 25', v:989817302   }, { m:'Jun 25', v:943440887   },
+  { m:'Jul 25', v:1261577088  }, { m:'Ago 25', v:1358110886  }, { m:'Sep 25', v:1133596671  },
+  { m:'Oct 25', v:1236551760  }, { m:'Nov 25', v:2034710255  }, { m:'Dic 25', v:2191293405  },
+  { m:'Ene 26', v:1083666894  }, { m:'Feb 26', v:827397339   }, { m:'Mar 26', v:1350034113  },
+  { m:'Abr 26', v:1350034113  }, { m:'May 26', v:1631476804  },
+];
+
+const countryGMV = [
+  { name: 'CO B2C',   val: 2628000, color: '#22d3ee' },
+  { name: 'CO MKT',   val: 443000,  color: '#0e9ab5' },
+  { name: 'CO CC',    val: 106000,  color: '#065f6b' },
+  { name: 'Perú',     val: 320000,  color: '#a78bfa' },
+  { name: 'Chile',    val: 108000,  color: '#60a5fa' },
+  { name: 'Guatemala',val: 12900,   color: '#fb923c' },
+  { name: 'Panamá',   val: 11000,   color: '#f472b6' },
+];
+
+// ── Format ──
+function fCOP(v) {
+  if (v >= 1e9) return 'COP '+(v/1e9).toFixed(1)+'B';
+  if (v >= 1e6) return 'COP '+(v/1e6).toFixed(0)+'M';
+  return 'COP '+v.toLocaleString();
+}
+
+// ── Render billing chart with year separators ──
+function renderBilling() {
+  const c = document.getElementById('billing-chart');
+  c.innerHTML = '';
+  const max = Math.max(...billing.map(d=>d.v));
+  let lastY = null;
+
+  billing.forEach(d => {
+    if (d.y !== lastY) {
+      const sep = document.createElement('div');
+      sep.className = 'bar-group-label';
+      sep.textContent = d.y === '2025' ? '2025 — Ene a Dic' : '2026 — Ene a May';
+      c.appendChild(sep);
+      lastY = d.y;
+    }
+
+    const pct = (d.v / max * 100).toFixed(1);
+    const isHigh = d.v > 150000000;
+    const isMid  = d.v > 120000000;
+    const color  = d.y === '2026' ? '#22d3ee' : (isHigh ? '#f87171' : (isMid ? '#facc15' : '#5b6cf0'));
+    const textCol = d.y === '2026' ? 'rgba(0,0,0,0.75)' : (isHigh || isMid ? 'rgba(0,0,0,0.75)' : 'rgba(255,255,255,0.8)');
+
+    const row = document.createElement('div');
+    row.className = 'bar-row';
+    row.style.position = 'relative';
+    row.innerHTML = `
+      <div class="bar-label">${d.m}</div>
+      <div class="bar-track">
+        <div class="bar-fill" style="width:${pct}%;background:${color}">
+          ${pct > 38 ? `<span class="bar-inner-val" style="color:${textCol}">${fCOP(d.v)}</span>` : ''}
+        </div>
+        ${pct <= 38 ? `<span class="bar-outer-val">${fCOP(d.v)}</span>` : ''}
+      </div>
+      ${d.note ? `<div class="bar-note-dot" title="${d.note}" style="cursor:help"></div>` : '<div style="width:5px"></div>'}
+    `;
+    if(d.note) {
+      const dot = row.querySelector('.bar-note-dot');
+      dot.addEventListener('mouseenter', e => showTip(e, d.note));
+      dot.addEventListener('mouseleave', hideTip);
+    }
+    c.appendChild(row);
+  });
+}
+
+function renderSimpleChart(containerId, data, colorFn, formatter) {
+  const c = document.getElementById(containerId);
+  if (!c) return;
+  c.innerHTML = '';
+  const max = Math.max(...data.map(d=>d.v));
+  let lastY = null;
+
+  data.forEach(d => {
+    const yr = d.m.includes('26') ? '2026' : '2025';
+    if (yr !== lastY) {
+      const sep = document.createElement('div');
+      sep.className = 'bar-group-label';
+      sep.textContent = yr === '2025' ? '2025' : '2026';
+      c.appendChild(sep);
+      lastY = yr;
+    }
+    const pct = (d.v / max * 100).toFixed(1);
+    const color = colorFn(d);
+    const row = document.createElement('div');
+    row.className = 'bar-row';
+    row.innerHTML = `
+      <div class="bar-label">${d.m}</div>
+      <div class="bar-track">
+        <div class="bar-fill" style="width:${pct}%;background:${color}">
+          ${pct > 40 ? `<span class="bar-inner-val" style="color:rgba(0,0,0,0.75)">${formatter(d.v)}</span>` : ''}
+        </div>
+        ${pct <= 40 ? `<span class="bar-outer-val">${formatter(d.v)}</span>` : ''}
+      </div>
+      <div style="width:5px"></div>
+    `;
+    c.appendChild(row);
+  });
+}
+
+function renderCountryChart() {
+  const c = document.getElementById('country-gmv-chart');
+  if (!c) return;
+  c.innerHTML = '';
+  const max = Math.max(...countryGMV.map(d=>d.val));
+  countryGMV.forEach(d => {
+    const pct = (d.val / max * 100).toFixed(1);
+    const row = document.createElement('div');
+    row.className = 'bar-row';
+    row.innerHTML = `
+      <div class="bar-label" style="width:80px;text-align:left">${d.name}</div>
+      <div class="bar-track">
+        <div class="bar-fill" style="width:${pct}%;background:${d.color}">
+          ${pct > 30 ? `<span class="bar-inner-val" style="color:rgba(0,0,0,0.75)">USD ${(d.val/1000).toFixed(0)}K</span>` : ''}
+        </div>
+        ${pct <= 30 ? `<span class="bar-outer-val">USD ${(d.val/1000).toFixed(0)}K</span>` : ''}
+      </div>
+      <div style="width:5px"></div>
+    `;
+    c.appendChild(row);
+  });
+}
+
+// ── Tooltip ──
+function showTip(e, text) {
+  const t = document.getElementById('tooltip');
+  t.textContent = text;
+  t.style.display = 'block';
+  moveTip(e);
+}
+function hideTip() { document.getElementById('tooltip').style.display = 'none'; }
+function moveTip(e) {
+  const t = document.getElementById('tooltip');
+  t.style.left = (e.clientX + 14) + 'px';
+  t.style.top  = (e.clientY - 8) + 'px';
+}
+document.addEventListener('mousemove', moveTip);
+
+// ── Init ──
+renderBilling();
+renderSimpleChart('gmv-b2c-chart', gmvB2C,
+  d => d.m.includes('26') ? '#22d3ee' : (d.v > 10000000000 ? '#4ade80' : '#5b6cf0'),
+  v => 'COP '+(v/1e9).toFixed(1)+'B'
+);
+renderSimpleChart('gmv-mkt-chart', gmvMkt,
+  d => d.m.includes('26') ? '#22d3ee' : (d.v > 1500000000 ? '#4ade80' : '#a78bfa'),
+  v => 'COP '+(v/1e9).toFixed(2)+'B'
+);
+renderCountryChart();
+
+// Attach tooltips to Shopify note dots (static HTML)
+document.querySelectorAll('.bar-note-dot[title]').forEach(dot => {
+  dot.addEventListener('mouseenter', e => showTip(e, dot.getAttribute('title')));
+  dot.addEventListener('mouseleave', hideTip);
+});
+
+// ── Payout charts ──
+const payoutMonthly = [
+  { m:'Oct 25', charges:15585, net:14265, refundPct:5.2,  fees:523  },
+  { m:'Nov 25', charges:27881, net:27264, refundPct:2.4,  fees:992  },
+  { m:'Dic 25', charges:48496, net:47348, refundPct:12.6, fees:1610 },
+  { m:'Ene 26', charges:14355, net:11856, refundPct:17.5, fees:451  },
+  { m:'Feb 26', charges:14505, net:11085, refundPct:19.9, fees:474  },
+  { m:'Mar 26', charges:12559, net:11306, refundPct:3.9,  fees:405  },
+  { m:'Abr 26', charges:21533, net:18956, refundPct:7.6,  fees:721  },
+  { m:'May 26', charges:20961, net:19149, refundPct:4.2,  fees:671  },
+  { m:'Jun 26*',charges:35407, net:34293, refundPct:2.8,  fees:1153 },
+];
+
+function renderPayoutMonthly() {
+  const c = document.getElementById('payout-monthly-chart');
+  if (!c) return;
+  const maxV = Math.max(...payoutMonthly.map(d => d.charges));
+  payoutMonthly.forEach(d => {
+    const isAlert = d.refundPct > 10;
+    const isMid   = d.refundPct > 7;
+    const chPct = (d.charges / maxV * 100).toFixed(1);
+    const netPct = (d.net / maxV * 100).toFixed(1);
+    const chColor = d.m.includes('26') ? '#22d3ee' : (d.charges > 40000 ? '#22d3ee' : '#5b6cf0');
+    const netColor = isAlert ? '#f87171' : isMid ? '#facc15' : '#4ade80';
+    const row = document.createElement('div');
+    row.style.marginBottom = '10px';
+    row.innerHTML = `
+      <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--text3);margin-bottom:3px">${d.m}</div>
+      <div class="bar-track" style="height:16px;margin-bottom:2px">
+        <div class="bar-fill" style="width:${chPct}%;background:${chColor}">
+          ${chPct > 35 ? `<span class="bar-inner-val" style="color:rgba(0,0,0,0.75)">$${(d.charges/1000).toFixed(1)}K</span>` : ''}
+        </div>
+        ${chPct <= 35 ? `<span class="bar-outer-val">$${(d.charges/1000).toFixed(1)}K charges</span>` : ''}
+      </div>
+      <div class="bar-track" style="height:14px">
+        <div class="bar-fill" style="width:${netPct}%;background:${netColor}">
+          ${netPct > 35 ? `<span class="bar-inner-val" style="color:rgba(0,0,0,0.75)">$${(d.net/1000).toFixed(1)}K net</span>` : ''}
+        </div>
+        ${netPct <= 35 ? `<span class="bar-outer-val">$${(d.net/1000).toFixed(1)}K net</span>` : ''}
+      </div>
+    `;
+    c.appendChild(row);
+  });
+}
+
+function renderRefundRate() {
+  const c = document.getElementById('refund-rate-chart');
+  if (!c) return;
+  const maxR = 22; // fixed scale
+  payoutMonthly.forEach(d => {
+    const pct = (d.refundPct / maxR * 100).toFixed(1);
+    const color = d.refundPct > 15 ? '#f87171' : d.refundPct > 7 ? '#facc15' : '#4ade80';
+    const row = document.createElement('div');
+    row.className = 'bar-row';
+    row.innerHTML = `
+      <div class="bar-label">${d.m}</div>
+      <div class="bar-track">
+        <div class="bar-fill" style="width:${pct}%;background:${color}">
+          ${pct > 28 ? `<span class="bar-inner-val" style="color:rgba(0,0,0,0.8)">${d.refundPct}%</span>` : ''}
+        </div>
+        ${pct <= 28 ? `<span class="bar-outer-val">${d.refundPct}%</span>` : ''}
+      </div>
+      <div style="width:5px"></div>
+    `;
+    // reference line at 5%
+    c.appendChild(row);
+  });
+  // threshold note
+  const note = document.createElement('div');
+  note.style.cssText = 'font-size:10px;color:var(--text3);margin-top:8px;padding-top:8px;border-top:1px solid var(--border)';
+  note.innerHTML = '<span style="color:#4ade80">■</span> &lt;5% saludable &nbsp; <span style="color:#facc15">■</span> 5–10% atención &nbsp; <span style="color:#f87171">■</span> &gt;10% crítico';
+  c.appendChild(note);
+}
+
+renderPayoutMonthly();
+renderRefundRate();
+</script>
+</body>
+</html>
